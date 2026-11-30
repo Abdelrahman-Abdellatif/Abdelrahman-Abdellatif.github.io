@@ -12,7 +12,7 @@
    PICTURE choice: drawn capsules. Red world: boot log, then a bit-width ladder 8 to 64 bit, a driver stack you can trace, a bus map, a logic-analyzer protocol lab
    COLOUR one night palette: near-black ground, signal red #ff3b4e, cold blue #3aa0ff, bone white, analyzer green only inside traces
    TYPE Chakra Petch (display) + Inter (text) + JetBrains Mono for terminal and signal labels
-   LAYOUT sticky nav; hero text + ladder; tabs Linux / bare metal; shared protocol lab; debug journal; stacks below 820px */
+   LAYOUT sticky nav; hero text + ladder; tabs Linux / bare metal; shared protocol lab; stacks below 820px */
 :root{color-scheme:dark;--bg:#06070a;--bg2:#0c0e13;--bg3:#11141b;--line:#1d212b;--ink:#ecebe6;--soft:#cfd0d4;--dim:#9a9ca6;--red:#ff3b4e;--redd:#7a1220;--blue:#3aa0ff;--blued:#0d3a66;--sig:#5eead4}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -371,7 +371,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div class="tabsbar"><div class="tabs">
       <a href="#embedded" id="tabLinux">Embedded Linux</a>
       <a href="#bare-metal" id="tabMcu">Embedded Systems</a>
-      <div class="jump"><a href="#protocols">Protocols</a><a href="#journal">Debug journal</a></div>
+      <div class="jump"><a href="#protocols">Protocols</a></div>
     </div></div>
 
     <!-- ---------- TAB: EMBEDDED LINUX ---------- -->
@@ -427,14 +427,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <div class="proj" style="padding:clamp(16px,2.6vw,26px)"><details class="deep"><summary>Linux driver stack: follow one I2C sensor read from read() to the wire</summary><p class="sub" style="margin:10px 0 16px">Press trace to follow a userspace read down the Linux stack, or click any layer.</p><div class="deepslot"></div></details></div>
     </div></div>
 
-    <!-- ---------- SHARED: DEBUG JOURNAL ---------- -->
-    <div class="band" id="journal"><div class="wrap">
-      <h2 style="margin-bottom:8px">Debug journal</h2>
-      <p class="sub">Real problems from my projects, logged like bug reports: what I saw, why it happened, how I fixed it. Each entry grows into a full write-up.</p>
-      <div class="filters" id="filters"></div>
-      <div class="journal" id="jlist"></div>
-      <p class="sample">Entries marked "outline" become full posts with logs and screenshots.</p>
-    </div></div>
   </div>
 </section>
 
@@ -672,19 +664,6 @@ const MPROJ = [
    links:[["Repository",GH+"/Bare-Metal-Embedded-C-Tutorials"]]}
 ];
 
-const JOURNAL = [
-  {id:"BUG-001", tag:"Bare metal", t:"Lost acknowledgements in the OpenMotion handshake", s:"Host and MCU occasionally fell out of step during the ACK exchange.", c:"A race condition in the acknowledgement handshake.", f:"Captured both UART lines with a logic analyzer, located the race and fixed the handshake logic."},
-  {id:"BUG-002", tag:"Yocto", t:"nInvaders and GNU Hello fail on a modern GCC", s:"BitBake builds of the older apps stopped with compiler and linker errors.", c:"Old C code relies on defaults modern GCC changed, such as common symbols (now -fno-common) and an older C standard.", f:"Built them with -std=gnu17 and -fcommon from the recipe."},
-  {id:"BUG-006", tag:"Yocto", t:"A lab guide written for a different board", s:"Bootlin's Yocto labs target the STM32MP157; my board is the STM32MP257F-DK.", c:"Different SoC generation: machine config and device tree don't carry over.", f:"Used the STM32MP2 machine and device tree; validated the bbappend flow with the Nunchuk patch, skipping its MP1-only device tree."},
-  {id:"BUG-003", tag:"Yocto", t:"Builds unstable on a small dev machine", s:"Long Yocto builds struggled on limited hardware.", c:"Default parallelism asked for more than the machine could give.", f:"Tuned BB_NUMBER_THREADS and PARALLEL_MAKE."},
-  {id:"BUG-004", tag:"Kernel", t:"Reflashing the SD card for every kernel test", s:"Each kernel change meant pulling and reflashing the card.", c:"Kernel, device tree and rootfs all lived on the SD card.", f:"U-Boot loads kernel and DTB over TFTP; rootfs mounted over NFS."},
-  {id:"BUG-005", tag:"Kernel", t:"Making Linux see the MPU-6050", s:"The sensor was wired up but no driver was bound to it.", c:"Linux needs the device described in the device tree before probe() runs.", f:"Added a node on the I2C bus at 0x68 and wrote an out-of-tree driver."},
-  {id:"BUG-007", tag:"Yocto", t:"do_fetch fails with a bare exit code 128", s:"Fetching a GitHub dependency failed with no useful message.", c:"Tracing the fetcher's debug log showed a DNS failure: the router returned SERVFAIL for github.com.", f:"Pointed the interface at public resolvers with resolvectl.", done:true, link:GH+"/meta-abou-infotainment"},
-  {id:"BUG-008", tag:"Yocto", t:"undefined reference to main in binutils", s:"gold/dwp failed to link although dwp.cc compiled fine.", c:"The interrupted build had left a stale, half-written object file that Make treated as up to date.", f:"bitbake binutils -c cleansstate for a clean rebuild.", done:true, link:GH+"/meta-abou-infotainment"},
-  {id:"BUG-009", tag:"Yocto", t:"A recipe split between two init systems", s:"do_rootfs failed running update-rc.d on an init script that was never installed.", c:"systemd was added but sysvinit was still backfilled, so two halves of ST's alsa-state recipe disagreed.", f:"DISTRO_FEATURES_BACKFILL_CONSIDERED += \"sysvinit\" in my systemd include.", done:true, link:GH+"/meta-abou-infotainment"},
-  {id:"BUG-010", tag:"Yocto", t:"cc1plus killed while building Qt", s:"g++ died with a kill signal halfway through the Qt build.", c:"dmesg showed the OOM killer: ptest was compiling thousands of Qt test binaries in parallel.", f:"Dropped ptest from DISTRO_FEATURES, lowered parallelism, added swap.", done:true, link:GH+"/meta-abou-infotainment"},
-  {id:"FIX-001", tag:"Upstream", t:"Fix merged into STMicroelectronics' X-LINUX-QT layer", s:"Builds broke when meta-qt6 was not already in the layer list.", c:"The layer uses meta-qt6 recipes and classes but never declared the dependency, so BitBake could not know it was needed.", f:"Added qt6-layer to LAYERDEPENDS so a missing meta-qt6 fails fast with a clear error. Merged; in ST's v2.3.0 branch.", done:true, link:"https://github.com/STMicroelectronics/meta-st-x-linux-qt/commit/2aa0119d01a15c3f59d479498acd62673fa09f21"}
-];
 
 const RPROJ = [
   {dev:"/dev/mutanabi", t:"Mutanabi: ROS 2 Jazzy inside a custom Yocto distro", tags:["ROS 2 Jazzy","Yocto","Obstacle avoidance","Gazebo"], p:"My own Linux distribution for a rover on the STM32MP257F-DK, with ROS 2 Jazzy and an obstacle-avoidance node validated against a TurtleBot3 simulation.", links:[["Repository",GH+"/mutanabi-yocto-rover"]]},
@@ -899,19 +878,6 @@ const setProto = p => {
 $("#ptabs").addEventListener("click", e => { const b=e.target.closest("button"); if(b) setProto(b.dataset.p); });
 setProto("I2C");
 
-/* debug journal */
-let jf = "All";
-const JTAGS = ["All", ...new Set(JOURNAL.map(j=>j.tag))];
-const drawJ = () => {
-  $("#filters").innerHTML = JTAGS.map(t=>`<button aria-pressed="${t===jf}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
-  $("#jlist").innerHTML = JOURNAL.filter(j=>jf==="All"||j.tag===jf).map(j=>`<article class="entry">
-    <div class="top"><span class="id">${esc(j.id)}</span><span>${esc(j.tag)}</span></div>
-    <h3>${esc(j.t)}</h3>
-    <dl><dt>Symptom</dt><dd>${esc(j.s)}</dd><dt>Cause</dt><dd>${esc(j.c)}</dd><dt>Fix</dt><dd>${esc(j.f)}</dd></dl>
-    ${j.done?`<a class="status" href="${esc(j.link)}" style="color:var(--red);border-color:var(--redd);text-decoration:none">Full write-up on GitHub →</a>`:`<span class="status">Outline · full post coming</span>`}</article>`).join("");
-};
-$("#filters").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ jf=b.dataset.t; drawJ(); } });
-drawJ();
 
 /* nav */
 const NAVS = [["embedded","Embedded","r"],["robotics","Robotics & ROS","b"],["overview","Overview",""]];
@@ -965,7 +931,7 @@ say("bot", "Hi! I'm the lab robot. I just came up through ros2 launch. Ask me ab
 
 /* routing */
 const VIEWS = ["choose","embedded","robotics","overview"];
-const ALIAS = {"bare-metal":"embedded","protocols":"embedded","journal":"embedded","contact":"overview"};
+const ALIAS = {"bare-metal":"embedded","protocols":"embedded","contact":"overview"};
 const route = () => {
   const raw = location.hash.slice(1) || "choose";
   let h = ALIAS[raw] || raw; if (!VIEWS.includes(h)) h = "choose";
@@ -983,7 +949,7 @@ const route = () => {
   } else clearTimeout(bootTimer);
   if (h === "robotics") { if (lastView !== "robotics") runLaunch(); } else clearTimeout(launchT);
   lastView = h;
-  const target = {protocols:"#protocols", journal:"#journal", contact:"#contactBand"}[raw];
+  const target = {protocols:"#protocols", contact:"#contactBand"}[raw];
   if (target) setTimeout(()=>$(target).scrollIntoView({behavior:reduce?"auto":"smooth"}), 30);
   else if (raw === "bare-metal" && !$("#kspace").hidden) setTimeout(()=>$(".tabsbar").scrollIntoView({behavior:reduce?"auto":"smooth"}), 30);
   else if (raw !== "bare-metal") scrollTo(0,0);
