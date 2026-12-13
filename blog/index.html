@@ -7,6 +7,7 @@
 <meta name="description" content="Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.">
 <meta name="author" content="Abdelrahman Abdellatif">
 <link rel="canonical" href="https://abdelrahman-abdellatif.github.io/blog/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Abdelrahman Abdellatif">
 <meta property="og:title" content="Blog | Abdelrahman Abdellatif">
@@ -17,57 +18,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Same night palette as the main site; the blog is a calm reading room off the red world */
-:root{color-scheme:dark;--bg:#06070a;--bg2:#0c0e13;--bg3:#11141b;--line:#1d212b;--ink:#ecebe6;--soft:#cfd0d4;--dim:#9a9ca6;--red:#ff3b4e;--redd:#7a1220;--blue:#3aa0ff}
+/* Same night palette as the main site, with the red and blue of the two capsules carried into the blog */
+:root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--ink:#eeede8;--soft:#d0d2d8;--dim:#9a9ca6;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--red)}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
 h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(5vw,16px);background:#06070ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px);background:#07080ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
 .nav a.l{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px}
 .nav a.l:hover,.nav a.l.cur{color:var(--ink)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:64px}
+.nb{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;line-height:1.5;padding:2px 11px;border-radius:999px;margin:0 6px 6px 0;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:72px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:24px}
 footer a{color:var(--dim)}
-.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0}
-.meta{color:var(--dim);font-size:15px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.nb{white-space:nowrap}
 
-.top{padding:clamp(32px,6vw,72px) 0 8px}
-.top h1{font-size:clamp(36px,5vw,52px);margin:0 0 12px}
+.top{padding:clamp(36px,6vw,80px) 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(50% 140% at 0% 0%,#3a0812 0%,transparent 65%),radial-gradient(45% 120% at 100% 100%,#082447 0%,transparent 65%)}
+.top h1{font-size:clamp(38px,6vw,60px);margin:0 0 12px}
+.top h1 span{background:linear-gradient(90deg,var(--red),var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .top p{font-size:19px;color:var(--soft);max-width:60ch;margin:0}
-.posts{display:grid;gap:18px;margin-top:32px}
-.post{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .2s}
-.post:hover{border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:500 14.5px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--red),var(--violet))}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;margin-top:18px}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.post[hidden]{display:none}
+.post:hover{border-color:var(--violet);transform:translateY(-3px)}
+.post img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-bottom:1px solid var(--line)}
+.post .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
 .post .when{color:var(--dim);font-size:14px}
-.post .when b{display:block;color:var(--red);font-weight:600;margin-bottom:4px}
-.post h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
-.post p{color:var(--soft);margin:0 0 12px}
-.post .go{color:var(--red);font-weight:600;font-size:15px}
-@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:8px}}
+.post .when b{color:var(--red);font-weight:600}
+.post h2{font-size:clamp(22px,2.6vw,27px);margin:0}
+.post p{color:var(--soft);margin:0}
+.post .go{color:var(--blue);font-weight:600;font-size:15px}
+.empty{color:var(--dim);padding:24px 0}
+@media(prefers-reduced-motion:reduce){.post{transition:none}.post:hover{transform:none}}
 
 </style>
 </head>
 <body>
 <nav class="nav">
   <a class="me" href="/">A. Abdellatif</a>
-  <a class="l" href="/#embedded">Embedded</a>
-  <a class="l" href="/#robotics">Robotics &amp; ROS</a>
+  <a class="l" href="/#choose">About me</a>
   <a class="l cur" href="/blog/">Blog</a>
   <a class="l" href="/#contact">Contact</a>
 </nav>
+<header class="top"><div class="wrap"><h1><span>Blog</span></h1><p>Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.</p></div></header>
 <main class="wrap">
-<header class="top"><h1>Blog</h1><p>Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.</p></header>
-<div class="posts"><a class="post" href="/blog/stm32mp257-boot-from-scratch/">
-  <div class="when"><b>Embedded Linux Series · Part 1</b>13 December 2026<br>21 min read</div>
-  <div><h2>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h2><p>Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p><div><span class="tag">TF-A</span><span class="tag">OP-TEE</span><span class="tag">U-Boot</span><span class="tag">STM32MP2</span><span class="tag">Boot chain</span></div><span class="go">Read the post →</span></div>
+<div class="filters"><button type="button" data-t="All" aria-pressed="true">All</button><button type="button" data-t="Boot chain" aria-pressed="false">Boot chain</button><button type="button" data-t="OP-TEE" aria-pressed="false">OP-TEE</button><button type="button" data-t="STM32MP2" aria-pressed="false">STM32MP2</button><button type="button" data-t="TF-A" aria-pressed="false">TF-A</button><button type="button" data-t="U-Boot" aria-pressed="false">U-Boot</button></div>
+<div class="posts"><a class="post" href="/blog/stm32mp257-boot-from-scratch/" data-tags="TF-A|OP-TEE|U-Boot|STM32MP2|Boot chain">
+  <img src="/blog/stm32mp257-boot-from-scratch/og.png" alt="" loading="lazy" width="1200" height="630">
+  <div class="in"><div class="when"><b>Embedded Linux Series · Part 1</b> · 13 December 2026 · 21 min read</div>
+  <h2>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h2><p>Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p><div><span class="tag" style="--c:#ff3b4e">TF-A</span><span class="tag" style="--c:#ff3b4e">OP-TEE</span><span class="tag" style="--c:#ff3b4e">U-Boot</span><span class="tag" style="--c:#ff3b4e">STM32MP2</span><span class="tag" style="--c:#2fd3a6">Boot chain</span></div><span class="go">Read the post →</span></div>
 </a></div>
+<p class="empty" hidden>No posts with this tag yet.</p>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/">Home</a> · <a href="/blog/">All posts</a> · <a href="https://github.com/Abdelrahman-Abdellatif">GitHub</a></span></div></footer>
-
+<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/blog/">All posts</a> · <a href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<script>
+{
+const btns=[...document.querySelectorAll(".filters button")],cards=[...document.querySelectorAll(".post")];
+document.querySelector(".filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const t=b.dataset.t;let n=0;
+  cards.forEach(c=>{const on=t==="All"||c.dataset.tags.split("|").includes(t);c.hidden=!on;n+=on;});
+  document.querySelector(".empty").hidden=n>0;
+});
+}
+</script>
 </body>
 </html>

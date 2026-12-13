@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdelrahman Abdellatif</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -255,8 +256,15 @@ div.late:hover{border-color:var(--line)}
 .sk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .sk h3{font-size:18px;margin-bottom:8px}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.contact a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none}
-.contact small{display:block;color:var(--dim);font-size:13px}
+.ccard{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px;transition:border-color .2s}
+.ccard:hover{border-color:var(--red)}
+.cmain{display:flex;align-items:center;gap:14px;flex:1;text-decoration:none;padding:6px;min-height:56px}
+.cic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2a0a11,#0d2a4d);color:#fff}
+.cic svg{width:24px;height:24px}
+.cmain small{display:block;color:var(--dim);font-size:13px}
+.cmain b{display:block;font-weight:600;overflow-wrap:anywhere}
+.ccopy{flex:none;background:var(--bg3);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:40px;font-size:14px;color:var(--soft)}
+.ccopy:hover{color:#fff}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
@@ -274,7 +282,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section id="choose" class="view">
   <div class="who">
     <h1>Abdelrahman Abdellatif</h1>
-    <p>Embedded &amp; Robotics engineer, Vilnius. Choose how you want to meet me.</p>
+    <p>Embedded &amp; Robotics engineer, Lithuania. Choose how you want to meet me.</p>
   </div>
   <div class="pills">
     <button class="pill r" data-go="embedded" aria-label="Red capsule: Embedded Systems and Embedded Linux">
@@ -514,19 +522,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div>
       <h1>Abdelrahman Abdellatif</h1>
       <p class="lead" style="margin-top:14px">Embedded engineer with a mechatronics background. Bare-metal firmware on MCUs, plus Yocto, BSPs, kernel and device tree work on 64-bit ARM boards. M.Sc. Computer Engineering student at VILNIUS TECH.</p>
-      <div class="cta"><a class="btn r" href="#embedded">Embedded world</a><a class="btn b" href="#robotics">Robotics world</a><a class="btn" href="/blog/">Blog</a><a class="btn" href="#contact">Contact &amp; CV</a></div>
+      <div class="cta"><a class="btn r" href="#embedded">Embedded world</a><a class="btn b" href="#robotics">Robotics world</a><a class="btn" href="/blog/">Blog</a><a class="btn" href="#contact">Contact</a></div>
     </div>
     <div class="skills" id="skills"></div>
   </div></div>
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <h2 style="margin-bottom:10px">Experience and education</h2>
-    <div class="tl" id="tl"></div>
-  </div></div>
-  <div class="band" id="contactBand" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
+    <div class="band" id="contactBand" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
     <h2 style="margin-bottom:6px">Let's talk</h2>
-    <p style="color:var(--dim)">Open to embedded systems, Embedded Linux, BSP and robotics roles. Based in Vilnius, Lithuania.</p>
+    <p style="color:var(--dim)">Open to embedded systems, Embedded Linux, BSP and robotics roles. Based in Lithuania.</p>
     <div class="contact" id="contactList" style="margin-top:16px"></div>
-    <p class="sample">LinkedIn and CV are placeholders until the real links are added.</p>
   </div></div>
 </section>
 
@@ -538,11 +541,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 {
 const GH = "https://github.com/Abdelrahman-Abdellatif";
+const IC = {
+  in:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  gh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
 const CONTACT = [
-  {k:"GitHub", v:"github.com/Abdelrahman-Abdellatif", href:GH},
-  {k:"LinkedIn", v:"linkedin.com/in/your-profile", href:"#contact"},
-  {k:"Email", v:"abdelrahman0abdellatif@gmail.com", href:"mailto:abdelrahman0abdellatif@gmail.com"},
-  {k:"CV", v:"Download PDF", href:"#contact"}
+  {k:"LinkedIn", v:"abdelrahman-abdellatif-", href:"https://www.linkedin.com/in/abdelrahman-abdellatif-/", ic:"in"},
+  {k:"GitHub", v:"Abdelrahman-Abdellatif", href:GH, ic:"gh"},
+  {k:"Email", v:"abdelrahman0abdellatif@gmail.com", href:"mailto:abdelrahman0abdellatif@gmail.com", ic:"mail", copy:true}
 ];
 
 const LADDER = [
@@ -698,8 +705,8 @@ const QA = [
   ["What's his robotics background?","Mechatronics at Nile University and a B.Sc. in Mechanical Engineering at Riga Technical University. On the software side he studied ROS 2 from the book ROS 2 from Scratch, plus courses on C++ for Robotics, URDF and ros2_control."],
   ["What is he building now?","A swarm of quadrotor drones. He wrote the swarm controller in modern C++ with a state machine per drone, talking MAVLink to PX4 in a software-in-the-loop simulation with ROS 2 and QGroundControl."],
   ["Any open-source contributions?","Yes. His fix to STMicroelectronics' X-LINUX-QT Yocto layer declares the missing meta-qt6 dependency so builds fail fast with a clear error. ST merged it into their v2.3.0 branch."],
-  ["Where is he based?","Vilnius, Lithuania, studying an M.Sc. in Computer Engineering at VILNIUS TECH. He speaks English, Arabic and German."],
-  ["How do I contact him?","Scroll to the contact section on the overview page. GitHub is github.com/Abdelrahman-Abdellatif."]
+  ["Where is he based?","Lithuania. He is studying an M.Sc. in Computer Engineering at VILNIUS TECH, and speaks English, Arabic and German."],
+  ["How do I contact him?","LinkedIn: linkedin.com/in/abdelrahman-abdellatif- or email abdelrahman0abdellatif@gmail.com. Both are in the Contact page in the top menu."]
 ];
 
 const SKILLS = [
@@ -710,16 +717,6 @@ const SKILLS = [
   ["Tools","gdb, strace, ltrace, perf, scope, logic analyzer, Git, Docker, Bash, Qt"]
 ];
 
-const TL = [
-  ["Since 10/2025","Swarm quadrotor UAV system","C++ swarm controller, per-drone FSM, PX4 SITL, ROS 2, MAVLink, Micro XRCE-DDS."],
-  ["10–11/2026","Linux kernel & driver development","Self-directed, Bootlin materials. STM32MP257F-DK and i.MX93 bring-up, kernel modules."],
-  ["09–10/2026","Yocto Project with STM32MP2","Self-directed, Bootlin materials. Custom layer meta-bootlinlabs, SDK, devtool."],
-  ["08–09/2026","Embedded Linux development with STM32MP2","Toolchain, boot chain, BusyBox rootfs, MPU-6050 driver."],
-  ["02–07/2026","Embedded Linux Diploma, AMIT Learning","Linux system programming, Modern C++, Qt, Yocto infotainment distro."],
-  ["2026–2028","M.Sc. Computer Engineering, VILNIUS TECH","Vilnius, Lithuania."],
-  ["2025–2026","B.Sc. Mechanical Engineering, Riga Technical University","GPA 8.32 / 10. Erasmus semester, then full-time transfer."],
-  ["2021–2024","Mechatronics Engineering, Nile University","GPA 3.55 / 4. Egypt."]
-];
 
 const BOOT = [
   "U-Boot SPL 2026.10 (abdelrahman-board)",
@@ -832,8 +829,8 @@ $("#failsafe").addEventListener("click", () => { lost = !lost; $("#failsafe").te
 setState("ARM");
 
 $("#skills").innerHTML = SKILLS.map(s=>`<div class="sk"><h3>${esc(s[0])}</h3><div style="color:var(--soft);font-size:15px">${esc(s[1])}</div></div>`).join("");
-$("#tl").innerHTML = TL.map(r=>`<div class="row"><div class="when">${esc(r[0])}</div><div><b>${esc(r[1])}</b><span style="color:var(--dim)">${esc(r[2])}</span></div></div>`).join("");
-$("#contactList").innerHTML = CONTACT.map(c=>`<a href="${esc(c.href)}"><small>${esc(c.k)}</small>${esc(c.v)}</a>`).join("");
+$("#contactList").innerHTML = CONTACT.map(c=>`<div class="ccard"><a class="cmain" href="${esc(c.href)}" ${c.href.startsWith("http")?'target="_blank" rel="noopener"':''}><span class="cic">${IC[c.ic]}</span><span><small>${esc(c.k)}</small><b>${esc(c.v)}</b></span></a>${c.copy?`<button class="ccopy" data-v="${esc(c.v)}" type="button">Copy</button>`:""}</div>`).join("");
+$("#contactList").addEventListener("click", async e => { const b=e.target.closest(".ccopy"); if(!b) return; try{ await navigator.clipboard.writeText(b.dataset.v); b.textContent="Copied"; }catch(err){ b.textContent="Select it"; } setTimeout(()=>b.textContent="Copy",1600); });
 
 /* driver stack trace */
 const setEx = e => { $("#exTitle").textContent = e[0]; $("#exText").textContent = e[1]; $("#exCode").textContent = e[2]; };
@@ -880,8 +877,8 @@ setProto("I2C");
 
 
 /* nav */
-const NAVS = [["embedded","Embedded","r"],["robotics","Robotics & ROS","b"],["overview","Overview",""]];
-const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l ${n[2]} ${n[0]===c?'cur':''}" href="#${n[0]}">${esc(n[1])}</a>`).join("") + `<a class="l" href="/blog/">Blog</a><a class="l" href="#contact">Contact</a>`; };
+const NAVS = [["#choose","About me"],["/blog/","Blog"],["#contact","Contact"]];
+const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l" href="${n[0]}">${esc(n[1])}</a>`).join(""); };
 
 /* boot */
 let bootTimer = null, lastView = null;
