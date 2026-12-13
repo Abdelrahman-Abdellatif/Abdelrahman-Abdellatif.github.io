@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booting the STM32MP257F-DK From Scratch, ROM Code to U-Boot | Abdelrahman Abdellatif</title>
+<meta name="description" content="Build every boot stage of the STM32MP257F-DK yourself (TF-A, OP-TEE and U-Boot), flash them to an SD card and reach the U-Boot prompt. Every command, in order, with the real problems I hit.">
+<meta name="author" content="Abdelrahman Abdellatif">
+<link rel="canonical" href="https://abdelrahman-abdellatif.github.io/blog/stm32mp257-boot-from-scratch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abdelrahman Abdellatif">
+<meta property="og:title" content="Booting the STM32MP257F-DK From Scratch, ROM Code to U-Boot">
+<meta property="og:description" content="Build every boot stage of the STM32MP257F-DK yourself (TF-A, OP-TEE and U-Boot), flash them to an SD card and reach the U-Boot prompt. Every command, in order, with the real problems I hit.">
+<meta property="og:url" content="https://abdelrahman-abdellatif.github.io/blog/stm32mp257-boot-from-scratch/">
+<meta property="og:image" content="https://abdelrahman-abdellatif.github.io/blog/stm32mp257-boot-from-scratch/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same night palette as the main site; the blog is a calm reading room off the red world */
+:root{color-scheme:dark;--bg:#06070a;--bg2:#0c0e13;--bg3:#11141b;--line:#1d212b;--ink:#ecebe6;--soft:#cfd0d4;--dim:#9a9ca6;--red:#ff3b4e;--redd:#7a1220;--blue:#3aa0ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(5vw,16px);background:#06070ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav a.l{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px}
+.nav a.l:hover,.nav a.l.cur{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:24px}
+footer a{color:var(--dim)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0}
+.meta{color:var(--dim);font-size:15px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nb{white-space:nowrap}
+
+.top{padding:clamp(32px,6vw,72px) 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(60% 120% at 0% 0%,#2a0710 0%,transparent 60%)}
+.series{color:var(--red);font-size:15px;font-weight:600}
+.top h1{font-size:clamp(32px,5vw,52px);margin:10px 0 14px;max-width:22ch}
+.top .desc{font-size:19px;color:var(--soft);max-width:62ch;margin:0 0 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:start;padding-top:36px}
+.toc{position:sticky;top:84px;font-size:14px;border-left:2px solid var(--line);padding-left:16px}
+.toc b{display:block;font-family:"Chakra Petch",sans-serif;font-size:15px;margin-bottom:8px}
+.toc a{display:block;color:var(--dim);text-decoration:none;padding:4px 0;line-height:1.35}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on{color:var(--red)}
+article{max-width:74ch}
+article h2{font-size:clamp(24px,3vw,32px);margin:52px 0 14px;padding-top:6px}
+article h3{font-size:21px;margin:34px 0 10px}
+article p,article li{color:var(--soft)}
+article strong{color:var(--ink)}
+article ul,article ol{padding-left:22px}
+article li{margin-bottom:6px}
+article code{font:14.5px "JetBrains Mono",ui-monospace,monospace;background:var(--bg3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#ffd0d5;overflow-wrap:anywhere}
+.code{position:relative;margin:18px 0}
+.code pre{margin:0;background:#000;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto}
+.code pre code{background:none;border:0;padding:0;color:#d7d7d7;font-size:14px;line-height:1.6;overflow-wrap:normal;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:var(--bg3);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:4px 10px;font:13px Inter,sans-serif;cursor:pointer;min-height:32px}
+.copy:hover{color:var(--ink)}
+.tbl{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--bg2);color:var(--ink);font-weight:600;white-space:nowrap}
+td{color:var(--soft)}
+tr:last-child td{border-bottom:0}
+.ar{font-size:22px;color:var(--ink);text-align:right}
+.end{margin-top:56px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.end b{font-family:"Chakra Petch",sans-serif;font-size:19px;display:block;margin-bottom:6px}
+.end p{margin:0 0 10px;color:var(--soft)}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px 10px}}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="me" href="/">A. Abdellatif</a>
+  <a class="l" href="/#embedded">Embedded</a>
+  <a class="l" href="/#robotics">Robotics &amp; ROS</a>
+  <a class="l cur" href="/blog/">Blog</a>
+  <a class="l" href="/#contact">Contact</a>
+</nav>
+<header class="top"><div class="wrap">
+  <div class="series">Embedded Linux Series · Part 1</div>
+  <h1>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h1>
+  <p class="desc">Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p>
+  <div class="meta">Abdelrahman Abdellatif · 13 December 2026 · 21 min read</div>
+  <div style="margin-top:12px"><span class="tag">TF-A</span><span class="tag">OP-TEE</span><span class="tag">U-Boot</span><span class="tag">STM32MP2</span><span class="tag">Boot chain</span></div>
+</div></header>
+<div class="wrap layout">
+<article>
+<p dir="rtl" lang="ar" class="ar">بسم الله الرحمن الرحيم</p>
+<p>In this post we build every boot stage of the STM32MP257F-DK ourselves (TF-A, OP-TEE and U-Boot), copy them to an SD card, and watch our own U-Boot start on the serial console. Every command is here, in order, and every step tells you what you should see.</p>
+<h2 id="what-you-will-build">What you will build</h2>
+<p>A boot chain made only of files you compiled yourself:</p>
+<ul>
+<li>BL2 and BL31 from Trusted Firmware-A (TF-A)</li>
+<li>BL32 from OP-TEE</li>
+<li>BL33 from U-Boot</li>
+<li>One FIP file that holds everything except BL2</li>
+</ul>
+<p>At the end the serial console shows the <code>STM32MP&gt;</code> prompt.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>An STM32MP257F-DK board</li>
+<li>A microSD card and a card reader for your PC</li>
+<li>A USB cable for the ST-LINK port of the board (this gives you the serial console)</li>
+<li>A PC with Ubuntu 24.04 and an internet connection, with at least 5 GB of free disk space</li>
+<li>An SD card that already has ST’s Starter Package image on it. We keep its partitions and only replace the boot files (step 10 explains why)</li>
+</ul>
+<h2 id="the-big-picture">The big picture</h2>
+<p>This is the path from power on to U-Boot:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Power on
+  → ROM code      (inside the chip, cannot be changed)
+  → BL2           (TF-A first stage, runs from SYSRAM)
+  → BL31          (secure monitor, EL3)
+  → BL32          (OP-TEE, secure OS)
+  → BL33          (U-Boot, non-secure)
+  → Linux         (next part of the series)
+</code></pre></div>
+<p>How the chip starts:</p>
+<ul>
+<li>The chip resets into the ROM code of the Cortex-A cores.</li>
+<li>Core 0 runs the boot sequence. Core 1 waits in a holding pen loop.</li>
+<li>The ROM code loads the TF-A image from the SD card into the small internal SRAM.</li>
+<li>The ROM code only accepts an image that has an STM32 header. The TF-A build adds this header for us (the tool is called stm32image).</li>
+</ul>
+<h3 id="what-are-bl2-bl31-bl32-and-bl33">What are BL2, BL31, BL32 and BL33?</h3>
+<p>The name means boot loader stage number N.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Role</th>
+<th>Where it runs</th>
+<th>How long it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BL2</td>
+<td>First stage bootloader (FSBL). Starts the clocks and the DDR RAM. Loads the other images into DDR.</td>
+<td>Secure, from SYSRAM</td>
+<td>Runs once, then it is finished</td>
+</tr>
+<tr>
+<td>BL31</td>
+<td>Secure monitor. Switches between the secure and non-secure worlds. Handles power states.</td>
+<td>EL3</td>
+<td>Stays in memory while the system runs</td>
+</tr>
+<tr>
+<td>BL32</td>
+<td>Secure OS. Here it is OP-TEE. Runs trusted applications and secure services.</td>
+<td>Secure EL1</td>
+<td>Stays in memory while the system runs</td>
+</tr>
+<tr>
+<td>BL33</td>
+<td>Second stage bootloader (SSBL). Here it is U-Boot. Loads Linux.</td>
+<td>Non-secure (EL2 by default)</td>
+<td>Ends when Linux starts</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order inside the chain: BL2 loads BL31, BL32 and BL33 into DDR and jumps to BL31. BL31 starts OP-TEE first. When OP-TEE has finished its setup, it hands control back and BL31 starts U-Boot.</p>
+<h3 id="what-is-the-fip">What is the FIP?</h3>
+<p>FIP means Firmware Image Package. It is one file (fip.bin) made of a table of contents plus several binary blobs. Each blob has a UUID that says what it is.</p>
+<p>Why do we need it? The ROM code is simple. It only knows how to load one small thing (BL2) into SYSRAM. BL2 is small and cannot carry everything. So all the other images are packed into the FIP, stored in their own partition, and BL2 reads that partition and copies each image into DDR.</p>
+<p>Inside our fip.bin:</p>
+<ul>
+<li>BL31 (bl31.bin) and its device tree</li>
+<li>BL32: OP-TEE (tee-header_v2.bin and tee-pager_v2.bin)</li>
+<li>BL33: U-Boot (u-boot-nodtb.bin) and its device tree (u-boot.dtb)</li>
+<li>The fw-config device tree</li>
+<li>The DDR PHY firmware (lpddr4_pmu_train.bin)</li>
+</ul>
+<p>So two files go to the SD card:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Partition names on the ST card</th>
+<th>Who loads it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tf-a-stm32mp257f-dk.stm32 (BL2 plus STM32 header)</td>
+<td>fsbla1 and fsbla2</td>
+<td>ROM code</td>
+</tr>
+<tr>
+<td>fip.bin (everything else)</td>
+<td>fip-a and fip-b</td>
+<td>BL2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-are-the-privilege-levels">What are the privilege levels?</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Privilege</th>
+<th>Typical software</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EL0</td>
+<td>Unprivileged</td>
+<td>User applications</td>
+<td>Cannot configure the MMU. Asks the OS for help with system calls.</td>
+</tr>
+<tr>
+<td>EL1</td>
+<td>Privileged</td>
+<td>OS kernels (Linux, or the secure OS)</td>
+<td>Manages page tables, interrupts and drivers for its own world.</td>
+</tr>
+<tr>
+<td>EL2</td>
+<td>Hypervisor</td>
+<td>Virtual machine monitor</td>
+<td>Optional. U-Boot runs here on this board.</td>
+</tr>
+<tr>
+<td>EL3</td>
+<td>Secure monitor</td>
+<td>TF-A BL31</td>
+<td>Highest level. The only level that switches between secure and non-secure.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-two-extra-projects-ddr-phy-firmware-and-scp-firmware">Why two extra projects: DDR PHY firmware and SCP-firmware?</h3>
+<ul>
+<li><strong>DDR PHY firmware.</strong> The LPDDR4 RAM must be trained before it works. BL2 uses ST’s lpddr4_pmu_train.bin for this.</li>
+<li><strong>SCP-firmware.</strong> On STM32MP2, U-Boot and Linux cannot touch some clocks and resets directly. They ask the secure side through SCMI, and OP-TEE answers. OP-TEE uses the SCP-firmware project as its SCMI server. Without it the board resets in a loop (see the troubleshooting table).</li>
+</ul>
+<h2 id="our-folder-plan">Our folder plan</h2>
+<p>We keep three things apart: the compiler, the source code, and the final output files. Every build step ends by copying its result into its own folder under out/.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>~/stm32mp2-boot/
+  env.sh            (sets PATH and WORK for every new terminal)
+  toolchain/        (the cross compiler)
+  src/              (every git clone)
+    u-boot/
+    SCP-firmware/
+    optee_os/
+    arm-trusted-firmware/
+  out/              (final files only)
+    uboot/
+    optee/
+    tfa/
+    sd-backup/
+</code></pre></div>
+<h2 id="step-1-install-the-host-packages">Step 1: Install the host packages</h2>
+<p>These are the tools that the builds need on your PC.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sudo apt update
+sudo apt install -y git build-essential make bison flex bc libssl-dev libgnutls28-dev libncurses-dev python3 python3-dev python3-setuptools python3-pyelftools python3-cryptography swig device-tree-compiler uuid-dev gdisk picocom wget xz-utils gcc-arm-none-eabi
+</code></pre></div>
+<p>Check the 32-bit compiler (OP-TEE needs it):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">arm-none-eabi-gcc --version
+</code></pre></div>
+<p>You should see a version line, for example 13.2.1.</p>
+<h2 id="step-2-install-the-cross-compiler-and-set-the-path">Step 2: Install the cross compiler and set the PATH</h2>
+<p>Your PC is x86 and the board is 64-bit Arm. So we need a cross compiler: a compiler that runs on your PC and makes code for the board. We use the Bootlin aarch64 glibc stable toolchain.</p>
+<p>Create the folder plan and download the compiler:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">export WORK=$HOME/stm32mp2-boot
+mkdir -p $WORK/toolchain $WORK/src $WORK/out/uboot $WORK/out/optee $WORK/out/tfa $WORK/out/sd-backup
+cd $WORK/toolchain
+wget https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz
+tar xf aarch64--glibc--stable-2026.08-1.tar.xz
+</code></pre></div>
+<p>If the link no longer works, open toolchains.bootlin.com, pick architecture aarch64, libc glibc, and the stable version, then download the tar.xz from there. If your version differs, change the folder name in the next commands.</p>
+<p>Now save the settings in a small file, so every new terminal can load them with one command:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cat &gt; $WORK/env.sh &lt;&lt;'EOF'
+export WORK=$HOME/stm32mp2-boot
+export PATH=$PATH:$WORK/toolchain/aarch64--glibc--stable-2026.08-1/bin
+EOF
+
+source $WORK/env.sh
+aarch64-buildroot-linux-gnu-gcc --version
+</code></pre></div>
+<p>You should see a line with aarch64-buildroot-linux-gnu-gcc and version 15.3.0. The export only lasts for the current terminal, so run <code>source ~/stm32mp2-boot/env.sh</code> in every new terminal before you build.</p>
+<p>The compiler name has a prefix, aarch64-buildroot-linux-gnu-. Every build below passes this prefix in a variable called CROSS_COMPILE.</p>
+<h2 id="step-3-check-your-setup">Step 3: Check your setup</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">source ~/stm32mp2-boot/env.sh
+echo $WORK
+ls $WORK
+which aarch64-buildroot-linux-gnu-gcc
+</code></pre></div>
+<p>You should see the folders toolchain, src, out and the file env.sh, and a path inside toolchain for the compiler. If the last command prints nothing, the PATH line is wrong. Fix that before you go on.</p>
+<h2 id="step-4-build-u-boot-bl33">Step 4: Build U-Boot (BL33)</h2>
+<p>U-Boot is the last stage of our chain, but we build it first because it is the simplest.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">source ~/stm32mp2-boot/env.sh
+cd $WORK/src
+git clone --depth 1 --branch v2026.10 https://source.denx.de/u-boot/u-boot.git
+cd u-boot
+make stm32mp25_defconfig
+make -j$(nproc) CROSS_COMPILE=aarch64-buildroot-linux-gnu- DEVICE_TREE=stm32mp257f-dk all
+</code></pre></div>
+<p>What each part does:</p>
+<ul>
+<li><code>--depth 1</code> downloads only the newest commit, so the clone is small and fast.</li>
+<li><code>--branch v2026.10</code> picks a release tag. Always build a known release, not random master. Our boot log shows U-Boot 2026.10.</li>
+<li><code>stm32mp25_defconfig</code> loads the default settings for the STM32MP25 family.</li>
+<li><code>DEVICE_TREE=stm32mp257f-dk</code> picks the board. If the build says the name is wrong, look inside the dts folders of the source tree for the exact file name of your version.</li>
+<li><code>CROSS_COMPILE</code> is the compiler prefix from step 2.</li>
+</ul>
+<p>Check the result:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">ls -l u-boot.bin u-boot-nodtb.bin u-boot.dtb
+</code></pre></div>
+<p>Save the outputs in their own folder:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cp u-boot.bin u-boot-nodtb.bin u-boot.dtb $WORK/out/uboot/
+ls -l $WORK/out/uboot/
+</code></pre></div>
+<p>The FIP uses two of these files: u-boot-nodtb.bin (U-Boot without a device tree) and u-boot.dtb (its device tree). u-boot.bin is both joined together. We keep it for reference.</p>
+<h2 id="step-5-get-scp-firmware">Step 5: Get SCP-firmware</h2>
+<p>OP-TEE needs SCP-firmware as its SCMI server (see the big picture). Use ST’s fork. The upstream SCP-firmware repositories do not contain the stm32mp2 port, so they do not work here.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd $WORK/src
+git clone --depth 1 --branch v2.16.0-stm32mp --recurse-submodules --shallow-submodules https://github.com/STMicroelectronics/SCP-firmware.git
+ls SCP-firmware/product/optee/
+</code></pre></div>
+<p>You must see a folder called stm32mp2 in the list (next to common, fvp and stm32mp1). If it is missing, you cloned the wrong repository or branch.</p>
+<p>There is nothing to build here. OP-TEE compiles the SCP-firmware code itself in the next step.</p>
+<h2 id="step-6-build-op-tee-bl32">Step 6: Build OP-TEE (BL32)</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd $WORK/src
+git clone --depth 1 --branch 4.11.0 https://github.com/OP-TEE/optee_os
+cd optee_os
+ls core/arch/arm/dts | grep stm32mp257f-dk
+</code></pre></div>
+<p>You should see stm32mp257f-dk.dts. This is the board device tree that gets built into OP-TEE. Now build:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">make -j$(nproc) CROSS_COMPILE64=aarch64-buildroot-linux-gnu- CROSS_COMPILE32=arm-none-eabi- ARCH=arm PLATFORM=stm32mp2 CFG_SCP_FIRMWARE=$WORK/src/SCP-firmware CFG_EMBED_DTB_SOURCE_FILE=stm32mp257f-dk.dts
+</code></pre></div>
+<p>What each part does:</p>
+<ul>
+<li><code>PLATFORM=stm32mp2</code> selects the STM32MP2 port.</li>
+<li><code>ARCH=arm</code> is the OP-TEE name for both 32-bit and 64-bit Arm. The platform decides it is 64-bit.</li>
+<li><code>CROSS_COMPILE64</code> is the compiler for the OP-TEE core.</li>
+<li><code>CROSS_COMPILE32</code> is the compiler for the 32-bit parts.</li>
+<li><code>CFG_SCP_FIRMWARE</code> points to the SCP-firmware source from step 5.</li>
+<li><code>CFG_EMBED_DTB_SOURCE_FILE</code> is the board device tree built into OP-TEE.</li>
+</ul>
+<p>Do not add <code>CFG_SCMI_SCPFW=n</code> to make the SCP-firmware error go away. It builds, but the SCMI server is then missing and the board resets in a loop.</p>
+<p>Check the result:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">ls out/arm-plat-stm32mp2/core/ | grep tee
+grep CFG_SCMI_SCPFW= out/arm-plat-stm32mp2/conf.mk
+</code></pre></div>
+<p>You should see tee-header_v2.bin and tee-pager_v2.bin, and the setting CFG_SCMI_SCPFW=y.</p>
+<p>Save the outputs:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cp out/arm-plat-stm32mp2/core/tee-header_v2.bin out/arm-plat-stm32mp2/core/tee-pager_v2.bin $WORK/out/optee/
+ls -l $WORK/out/optee/
+</code></pre></div>
+<p>tee-header_v2.bin is tiny (28 bytes) because it is only a header that describes the image. tee-pager_v2.bin is the real code (about 640 KB). The FIP needs both.</p>
+<h2 id="step-7-prepare-tf-a-bl2-and-bl31">Step 7: Prepare TF-A (BL2 and BL31)</h2>
+<p>TF-A needs three extra things before it can build: its source, two helper libraries (git submodules), and the DDR PHY firmware.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd $WORK/src
+git clone --depth 1 --branch v2.16.0 https://github.com/ARM-software/arm-trusted-firmware.git
+cd arm-trusted-firmware
+git submodule update --init --depth 1 contrib/dtc
+git submodule update --init --depth 1 contrib/zlib
+git clone --depth 1 https://github.com/STMicroelectronics/stm32-ddr-phy-binary.git drivers/st/ddr/phy/firmware/bin
+</code></pre></div>
+<p>Why the submodule commands? A git submodule is a repository nested inside another one. A shallow clone leaves those folders empty, and the build then fails with a message like No rule to make target contrib/dtc/libfdt/Makefile.libfdt or contrib/zlib/adler32.c. The two commands above fill them:</p>
+<ul>
+<li><code>contrib/dtc</code> is libfdt, the device tree library.</li>
+<li><code>contrib/zlib</code> is zlib, used to decompress some images.</li>
+</ul>
+<p>The third clone downloads the DDR PHY training firmware from ST. Check it:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">ls contrib/dtc/libfdt/Makefile.libfdt contrib/zlib/adler32.c
+ls drivers/st/ddr/phy/firmware/bin/stm32mp2
+</code></pre></div>
+<p>The first command must print two paths. The second must list ddr3_pmu_train.bin, ddr4_pmu_train.bin and lpddr4_pmu_train.bin. The DK has LPDDR4 RAM, so the lpddr4 file is the one we use.</p>
+<p>You can ignore the other submodules (mbed-tls, mcuboot and so on). They are only needed for signed boot or other boot modes.</p>
+<h2 id="step-8-build-bl2-and-bl31-with-tf-a">Step 8: Build BL2 and BL31 with TF-A</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">source ~/stm32mp2-boot/env.sh
+cd $WORK/src/arm-trusted-firmware
+make -j$(nproc) CROSS_COMPILE=aarch64-buildroot-linux-gnu- PLAT=stm32mp2 STM32MP_LPDDR4_TYPE=1 SPD=opteed DTB_FILE_NAME=stm32mp257f-dk.dtb STM32MP_SDMMC=1
+</code></pre></div>
+<p>What each flag does:</p>
+<ul>
+<li><code>PLAT=stm32mp2</code> selects the STM32MP2 port.</li>
+<li><code>STM32MP_LPDDR4_TYPE=1</code> compiles the LPDDR4 RAM driver. The DK uses LPDDR4. Other boards may use DDR3 or DDR4.</li>
+<li><code>SPD=opteed</code> tells TF-A that the secure OS is OP-TEE.</li>
+<li><code>DTB_FILE_NAME=stm32mp257f-dk.dtb</code> is the board device tree for BL2.</li>
+<li><code>STM32MP_SDMMC=1</code> means BL2 reads the FIP from the SD card.</li>
+</ul>
+<p>BL2 and BL31 come from this one build. Check the result:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">ls build/stm32mp2/release/
+</code></pre></div>
+<p>You should see:</p>
+<ul>
+<li><code>tf-a-stm32mp257f-dk.stm32</code>: BL2 with the STM32 header. The build prints Image Type: ST Microelectronics STM32 V2.2 for it. This file is what the ROM code loads.</li>
+<li><code>bl31.bin</code>: the secure monitor.</li>
+<li>the <code>fdts</code> folder: device trees that go into the FIP.</li>
+</ul>
+<h2 id="step-9-build-the-fip">Step 9: Build the FIP</h2>
+<p>Now we pack U-Boot, OP-TEE, BL31 and the DDR firmware into fip.bin. Run this in the same TF-A folder:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">make -j$(nproc) CROSS_COMPILE=aarch64-buildroot-linux-gnu- PLAT=stm32mp2 STM32MP_LPDDR4_TYPE=1 SPD=opteed DTB_FILE_NAME=stm32mp257f-dk.dtb STM32MP_SDMMC=1 BL33=$WORK/out/uboot/u-boot-nodtb.bin BL33_CFG=$WORK/out/uboot/u-boot.dtb BL32=$WORK/out/optee/tee-header_v2.bin BL32_EXTRA1=$WORK/out/optee/tee-pager_v2.bin fip
+ls -l build/stm32mp2/release/fip.bin
+</code></pre></div>
+<p>The new flags:</p>
+<ul>
+<li><code>BL33</code> and <code>BL33_CFG</code> are U-Boot and its device tree.</li>
+<li><code>BL32</code> and <code>BL32_EXTRA1</code> are the OP-TEE header and the OP-TEE code.</li>
+<li><code>fip</code> is the make target that builds the package.</li>
+</ul>
+<p>The file must be smaller than 4 MiB (4194304 bytes), because the FIP partitions on our card are 4M. We do not use the Trusted Boot Board section of the TF-A docs. That is only for signed (authenticated) boot.</p>
+<p>Save the two final files:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cp build/stm32mp2/release/tf-a-stm32mp257f-dk.stm32 build/stm32mp2/release/fip.bin $WORK/out/tfa/
+ls -l $WORK/out/tfa/
+</code></pre></div>
+<p>All the building is done. You now have two files in out/tfa/, and they are the only ones that go to the SD card.</p>
+<h2 id="step-10-look-at-the-sd-card-and-back-it-up">Step 10: Look at the SD card and back it up</h2>
+<p>This is the dangerous part, because a wrong device name can wipe the wrong disk. Go slowly.</p>
+<p>Plug the SD card in, then run:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">lsblk -o NAME,SIZE,TYPE,PARTLABEL,MOUNTPOINTS
+</code></pre></div>
+<p>Find the disk by its size. For us it was <code>/dev/sda</code>, 14.8G. Your name may differ, and your system disks (for example nvme0n1) must never be touched. For a second check, run <code>sudo dmesg | tail</code> right after plugging the card in. It prints the name of the new disk.</p>
+<p>We did not repartition the card. A card flashed with ST’s Starter Package already has this layout, and we only replace the contents of four partitions:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Partition</th>
+<th>Size</th>
+<th>Label</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sda1</td>
+<td>256K</td>
+<td>fsbla1</td>
+<td>BL2, copy 1</td>
+</tr>
+<tr>
+<td>sda2</td>
+<td>256K</td>
+<td>fsbla2</td>
+<td>BL2, copy 2</td>
+</tr>
+<tr>
+<td>sda3</td>
+<td>256K</td>
+<td>metadata1</td>
+<td>Update state, copy 1</td>
+</tr>
+<tr>
+<td>sda4</td>
+<td>256K</td>
+<td>metadata2</td>
+<td>Update state, copy 2</td>
+</tr>
+<tr>
+<td>sda5</td>
+<td>4M</td>
+<td>fip-a</td>
+<td>FIP, bank A</td>
+</tr>
+<tr>
+<td>sda6</td>
+<td>4M</td>
+<td>fip-b</td>
+<td>FIP, bank B</td>
+</tr>
+<tr>
+<td>sda7</td>
+<td>512K</td>
+<td>u-boot-env</td>
+<td>U-Boot saved environment</td>
+</tr>
+<tr>
+<td>sda8 to sda11</td>
+<td>64M, 250M, 4G, 495.5M</td>
+<td>bootfs, vendorfs, rootfs, userfs</td>
+<td>Linux system</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why do some partitions come in pairs? ST’s layout supports safe firmware updates with an A bank and a B bank, and the metadata partitions say which bank is active.</p>
+<p>Make a backup of the original ST boot partitions. This lets you go back to a working board at any time:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd $WORK/out/sd-backup
+for p in fsbla1 fsbla2 fip-a fip-b metadata1 metadata2 u-boot-env; do sudo dd if=/dev/disk/by-partlabel/$p of=$p.bin bs=64K status=none; done
+ls -l
+</code></pre></div>
+<p>You should see seven .bin files. The paths in /dev/disk/by-partlabel/ use the label names, which is safer than typing sda1. Keep only this one SD card plugged in while you do this, so no other disk can share the same labels.</p>
+<h2 id="step-11-flash-the-card">Step 11: Flash the card</h2>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd $WORK/out/tfa
+sudo dd if=tf-a-stm32mp257f-dk.stm32 of=/dev/disk/by-partlabel/fsbla1 conv=fsync
+sudo dd if=tf-a-stm32mp257f-dk.stm32 of=/dev/disk/by-partlabel/fsbla2 conv=fsync
+sudo dd if=fip.bin of=/dev/disk/by-partlabel/fip-a conv=fsync
+sudo dd if=fip.bin of=/dev/disk/by-partlabel/fip-b conv=fsync
+sync
+</code></pre></div>
+<p>What this does:</p>
+<ul>
+<li><code>dd if=FILE of=TARGET</code> copies raw bytes from the file to the target.</li>
+<li><code>conv=fsync</code> makes dd wait until the data is really on the card.</li>
+<li>BL2 goes to both fsbla1 and fsbla2. The ROM code tries copy 1 and falls back to copy 2.</li>
+<li>The FIP goes to both fip-a and fip-b. We did not read the metadata partitions, so we do not know which bank is active. Writing both is safe.</li>
+<li>We do not touch metadata1, metadata2, u-boot-env, bootfs, vendorfs, rootfs and userfs.</li>
+</ul>
+<p>When <code>sync</code> returns, remove the card safely.</p>
+<h2 id="step-12-boot-and-watch-the-serial-console">Step 12: Boot and watch the serial console</h2>
+<ol>
+<li>Put the card into the board.</li>
+<li>Set the boot switches of the DK to SD card boot (see the board user manual for the switch positions).</li>
+<li>Connect the ST-LINK USB port to your PC.</li>
+<li>Open the console on your PC:</li>
+</ol>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">sudo picocom -b 115200 /dev/ttyACM0
+</code></pre></div>
+<ol start="5">
+<li>Power on the board.</li>
+</ol>
+<p>The port name /dev/ttyACM0 can differ. Run <code>sudo dmesg | tail</code> after plugging in the cable to see the real name. To leave picocom press Ctrl+A, then Ctrl+X.</p>
+<p>A good boot looks like this (shortened):</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>NOTICE:  BL2: v2.16.0(release):v2.16.0
+NOTICE:  BL2: Booting BL31
+NOTICE:  BL31: v2.16.0(release):v2.16.0
+I/TC: OP-TEE version: 4.11.0 ...
+SCP-firmware v2.16.0-stm32mp-r1
+[FWK] Module initialization complete!
+I/TC: Primary CPU switching to normal world boot
+
+U-Boot 2026.10 (Dec 11 2026 - 20:55:02 +0200)
+...
+DRAM:  4 GiB
+...
+STM32MP&gt;
+</code></pre></div>
+<p>If you see the STM32MP&gt; prompt, you did it. Our U-Boot is running on the board.</p>
+<h2 id="reading-the-boot-log">Reading the boot log</h2>
+<p>Each line family tells you which stage is talking.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Log line</th>
+<th>Stage</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOTICE: CPU, Model, Board, Reset reason</td>
+<td>BL2</td>
+<td>BL2 found the chip and the board. Cold boot after power on.</td>
+</tr>
+<tr>
+<td>NOTICE: BL2: v2.16.0 ... Booting BL31</td>
+<td>BL2</td>
+<td>BL2 loaded the FIP images and jumps to BL31.</td>
+</tr>
+<tr>
+<td>NOTICE: BL31: v2.16.0</td>
+<td>BL31</td>
+<td>The secure monitor runs at EL3.</td>
+</tr>
+<tr>
+<td>I/TC: ... OP-TEE version: 4.11.0</td>
+<td>BL32</td>
+<td>OP-TEE started. I/TC means info from the trusted core.</td>
+</tr>
+<tr>
+<td>SCP-firmware v2.16.0-stm32mp-r1 ... Module initialization complete</td>
+<td>BL32</td>
+<td>The SCMI server inside OP-TEE is ready. This line is missing in the failed boots.</td>
+</tr>
+<tr>
+<td>I/TC: Primary CPU switching to normal world boot</td>
+<td>BL32 to BL33</td>
+<td>OP-TEE is done and hands over to U-Boot.</td>
+</tr>
+<tr>
+<td>U-Boot 2026.10</td>
+<td>BL33</td>
+<td>Our U-Boot runs.</td>
+</tr>
+<tr>
+<td>DRAM: 4 GiB</td>
+<td>BL33</td>
+<td>The RAM that BL2 trained is visible to U-Boot.</td>
+</tr>
+<tr>
+<td>WDT: Started watchdog ...</td>
+<td>BL33</td>
+<td>U-Boot feeds the watchdog, so the board no longer resets.</td>
+</tr>
+<tr>
+<td>STM32MP&gt;</td>
+<td>BL33</td>
+<td>The U-Boot prompt. Goal reached.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>These are the real problems we hit, in the order they appeared.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OP-TEE stops with: CFG_SCMI_SCPFW=y requires CFG_SCP_FIRMWARE configuration</td>
+<td>The STM32MP2 default needs the SCP-firmware source tree</td>
+<td>Do step 5 and pass CFG_SCP_FIRMWARE in step 6</td>
+</tr>
+<tr>
+<td>OP-TEE was built with CFG_SCMI_SCPFW=n. The board resets in a loop with Panic Watchdog and error 0xffff000a</td>
+<td>That flag removes the SCMI server. U-Boot asks OP-TEE for the SCMI service (UUID a8cfe406), OP-TEE answers not found, nobody feeds the watchdog, and OP-TEE panics</td>
+<td>Never turn it off. Build with the real SCP-firmware</td>
+</tr>
+<tr>
+<td>OP-TEE error: product/optee/stm32mp2/sub-stm32mp2.mk: No such file</td>
+<td>The SCP-firmware on Arm’s GitHub has no stm32mp2 port. The main branch on Arm’s GitLab only keeps juno, morello and totalcompute. The upstream v2.16.0 tag only has stm32mp1</td>
+<td>Use ST’s fork, branch v2.16.0-stm32mp (step 5)</td>
+</tr>
+<tr>
+<td>TF-A: No rule to make target contrib/dtc/libfdt/Makefile.libfdt</td>
+<td>The submodule folder is empty after a shallow clone</td>
+<td>git submodule update --init --depth 1 contrib/dtc</td>
+</tr>
+<tr>
+<td>TF-A: No rule to make target contrib/zlib/adler32.c</td>
+<td>Same problem for zlib</td>
+<td>git submodule update --init --depth 1 contrib/zlib</td>
+</tr>
+<tr>
+<td>No serial output at all</td>
+<td>Wrong boot switches, wrong port name, or a bad cable</td>
+<td>Check the switches for SD boot, run dmesg to find the port name, and try another cable</td>
+</tr>
+</tbody>
+</table></div>
+<p>A habit that helps: when make says a file is missing, ask where that file should come from (a submodule, another repository, another branch) before you change any flag.</p>
+<h2 id="warnings-that-remain-the-board-still-boots">Warnings that remain (the board still boots)</h2>
+<p>These appear in our working log. None of them stops U-Boot. We have not fixed them yet.</p>
+<ul>
+<li><code>PTA_BSEC invoke failed</code> and <code>sys_open_ta_bin(94cf71ad...)</code>: U-Boot asks OP-TEE for the BSEC service (it reads the chip fuses), and OP-TEE could not provide it. This is also why the CPU line shows <code>STM32MP25??XX Rev.?</code>. We think a BSEC option is not enabled in our OP-TEE build. The exact option name is not confirmed yet.</li>
+<li><code>Failed to get monotonic counter for REE FS</code>: a secure storage warning. Normal when secure storage is not set up.</li>
+<li><code>This OP-TEE configuration might be insecure</code>: normal for a development build.</li>
+<li><code>Unknown command 'tftp'</code>, <code>FDT_ERR_BADMAGIC</code> and <code>Bad Linux ARM64 Image magic</code>: the saved U-Boot environment (partition u-boot-env) came from the ST image. It tries to boot a kernel over the network, which our U-Boot does not support. The boot chain is fine. We simply have no kernel and no boot script yet.</li>
+</ul>
+<h2 id="restore-the-original-st-image">Restore the original ST image</h2>
+<p>The backup from step 10 brings back the working ST firmware at any time:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="language-bash">cd ~/stm32mp2-boot/out/sd-backup
+for p in fsbla1 fsbla2 fip-a fip-b; do sudo dd if=$p.bin of=/dev/disk/by-partlabel/$p conv=fsync; done
+sync
+</code></pre></div>
+<h2 id="what-we-learned">What we learned</h2>
+<ul>
+<li>The ROM code loads only BL2. BL2 loads everything else from the FIP.</li>
+<li>BL2 and BL31 come from one TF-A build. OP-TEE and U-Boot are separate projects.</li>
+<li>Each stage has a job: BL2 starts the RAM, BL31 guards the secure world, OP-TEE runs secure services, U-Boot loads the operating system.</li>
+<li>Keep every build output in its own folder. Then the FIP step is just a list of file paths.</li>
+<li>A boot problem is easy to place if you read the log by stage.</li>
+</ul>
+<p>Next in the series: boot Linux from this U-Boot.</p>
+<h2 id="symbols-declaration">Symbols declaration</h2>
+<h3 id="boot-terms">Boot terms</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Stands for</th>
+<th>Short meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROM code</td>
+<td>Read-only memory code</td>
+<td>The first code that runs. It is inside the chip and cannot change.</td>
+</tr>
+<tr>
+<td>FSBL</td>
+<td>First stage bootloader</td>
+<td>Here it is TF-A BL2. It starts the RAM and loads the rest.</td>
+</tr>
+<tr>
+<td>SSBL</td>
+<td>Second stage bootloader</td>
+<td>Here it is U-Boot. It loads the operating system.</td>
+</tr>
+<tr>
+<td>BL2</td>
+<td>Boot loader stage 2</td>
+<td>TF-A first stage. Runs once.</td>
+</tr>
+<tr>
+<td>BL31</td>
+<td>Boot loader stage 3.1</td>
+<td>The secure monitor that stays resident.</td>
+</tr>
+<tr>
+<td>BL32</td>
+<td>Boot loader stage 3.2</td>
+<td>The secure OS, OP-TEE here.</td>
+</tr>
+<tr>
+<td>BL33</td>
+<td>Boot loader stage 3.3</td>
+<td>The non-secure bootloader, U-Boot here.</td>
+</tr>
+<tr>
+<td>TF-A</td>
+<td>Trusted Firmware-A</td>
+<td>Open source secure firmware for Arm Cortex-A.</td>
+</tr>
+<tr>
+<td>OP-TEE</td>
+<td>Open Portable Trusted Execution Environment</td>
+<td>The secure OS that runs trusted applications.</td>
+</tr>
+<tr>
+<td>U-Boot</td>
+<td>Universal Boot Loader</td>
+<td>The bootloader that loads Linux.</td>
+</tr>
+<tr>
+<td>FIP</td>
+<td>Firmware Image Package</td>
+<td>One file that holds many boot images.</td>
+</tr>
+<tr>
+<td>STM32 header</td>
+<td>ST image header</td>
+<td>A small header the ROM code needs before it accepts BL2.</td>
+</tr>
+<tr>
+<td>SYSRAM</td>
+<td>System RAM</td>
+<td>Small fast internal memory where BL2 runs.</td>
+</tr>
+<tr>
+<td>DDR</td>
+<td>Double data rate RAM</td>
+<td>The main external RAM.</td>
+</tr>
+<tr>
+<td>LPDDR4</td>
+<td>Low power DDR4</td>
+<td>The type of RAM on the DK.</td>
+</tr>
+<tr>
+<td>DDR PHY</td>
+<td>DDR physical layer</td>
+<td>The hardware link to the RAM. It needs training firmware.</td>
+</tr>
+<tr>
+<td>A35</td>
+<td>Arm Cortex-A35</td>
+<td>The main application cores.</td>
+</tr>
+<tr>
+<td>M33</td>
+<td>Arm Cortex-M33</td>
+<td>The small helper core.</td>
+</tr>
+<tr>
+<td>EL0 to EL3</td>
+<td>Exception levels</td>
+<td>Privilege levels. A higher number means more power.</td>
+</tr>
+<tr>
+<td>S-EL1</td>
+<td>Secure EL1</td>
+<td>EL1 in the secure world. OP-TEE runs here.</td>
+</tr>
+<tr>
+<td>Secure world</td>
+<td>TrustZone secure side</td>
+<td>The protected side for keys and secure services.</td>
+</tr>
+<tr>
+<td>Non-secure world</td>
+<td>TrustZone normal side</td>
+<td>Where U-Boot and Linux run.</td>
+</tr>
+<tr>
+<td>TA</td>
+<td>Trusted application</td>
+<td>A program that runs inside OP-TEE.</td>
+</tr>
+<tr>
+<td>PTA</td>
+<td>Pseudo trusted application</td>
+<td>A service built into OP-TEE itself.</td>
+</tr>
+<tr>
+<td>BSEC</td>
+<td>Boot and security controller</td>
+<td>The block that holds the chip fuses (OTP).</td>
+</tr>
+<tr>
+<td>SCMI</td>
+<td>System Control and Management Interface</td>
+<td>A standard way to ask for clocks, resets and power.</td>
+</tr>
+<tr>
+<td>SCP</td>
+<td>System control processor</td>
+<td>The role that manages clocks and power. SCP-firmware provides it as a library.</td>
+</tr>
+<tr>
+<td>IWDG</td>
+<td>Independent watchdog</td>
+<td>A timer that resets the board if nobody feeds it.</td>
+</tr>
+<tr>
+<td>UUID</td>
+<td>Universally unique identifier</td>
+<td>A long ID that names an image or a service.</td>
+</tr>
+<tr>
+<td>MMU</td>
+<td>Memory management unit</td>
+<td>The hardware that maps memory addresses.</td>
+</tr>
+<tr>
+<td>SD and MMC</td>
+<td>Memory card interfaces</td>
+<td>How the board reads the SD card.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="build-and-tool-terms">Build and tool terms</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Stands for</th>
+<th>Short meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross compiler</td>
+<td>A compiler for another CPU type</td>
+<td>Runs on your PC and makes code for the board.</td>
+</tr>
+<tr>
+<td>Toolchain</td>
+<td>Compiler plus related tools</td>
+<td>The full set that builds the code.</td>
+</tr>
+<tr>
+<td>defconfig</td>
+<td>Default configuration</td>
+<td>A ready-made settings file for one board family.</td>
+</tr>
+<tr>
+<td>Device tree (.dts, .dtb)</td>
+<td>Hardware description</td>
+<td>.dts is the source text and .dtb is the compiled file.</td>
+</tr>
+<tr>
+<td>Shallow clone</td>
+<td>A git clone with little history</td>
+<td>Smaller and faster to download.</td>
+</tr>
+<tr>
+<td>Submodule</td>
+<td>A git repository inside another one</td>
+<td>Must be filled with a separate command after a shallow clone.</td>
+</tr>
+<tr>
+<td>Tarball (.tar.xz)</td>
+<td>A compressed archive file</td>
+<td>Unpack it with tar xf.</td>
+</tr>
+<tr>
+<td>GPT</td>
+<td>GUID partition table</td>
+<td>The partition table type on the SD card.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="commands-and-flags">Commands and flags</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git clone --depth 1</code></td>
+<td>Download only the latest commit.</td>
+</tr>
+<tr>
+<td><code>--branch</code></td>
+<td>Choose a branch or a tag to download.</td>
+</tr>
+<tr>
+<td><code>--recurse-submodules</code></td>
+<td>Also download the repositories nested inside.</td>
+</tr>
+<tr>
+<td><code>--shallow-submodules</code></td>
+<td>Download those nested repositories with little history.</td>
+</tr>
+<tr>
+<td><code>git submodule update --init</code></td>
+<td>Download a nested repository that is still empty.</td>
+</tr>
+<tr>
+<td><code>make -j$(nproc)</code></td>
+<td>Build using all CPU cores.</td>
+</tr>
+<tr>
+<td><code>$(nproc)</code></td>
+<td>The number of CPU cores.</td>
+</tr>
+<tr>
+<td><code>CROSS_COMPILE</code></td>
+<td>Prefix of the compiler that builds for another CPU type.</td>
+</tr>
+<tr>
+<td><code>CROSS_COMPILE64</code> and <code>CROSS_COMPILE32</code></td>
+<td>The same, for the 64-bit and 32-bit parts of OP-TEE.</td>
+</tr>
+<tr>
+<td><code>PLAT</code> and <code>PLATFORM</code></td>
+<td>Which chip family to build for.</td>
+</tr>
+<tr>
+<td><code>ARCH=arm</code></td>
+<td>The OP-TEE name for the Arm family.</td>
+</tr>
+<tr>
+<td><code>SPD=opteed</code></td>
+<td>Tells TF-A that the secure OS is OP-TEE.</td>
+</tr>
+<tr>
+<td><code>STM32MP_LPDDR4_TYPE=1</code></td>
+<td>Build the LPDDR4 RAM driver.</td>
+</tr>
+<tr>
+<td><code>STM32MP_SDMMC=1</code></td>
+<td>Boot from the SD card.</td>
+</tr>
+<tr>
+<td><code>DTB_FILE_NAME</code></td>
+<td>The board device tree file.</td>
+</tr>
+<tr>
+<td><code>DEVICE_TREE</code></td>
+<td>The board name for the U-Boot build.</td>
+</tr>
+<tr>
+<td><code>BL33</code> and <code>BL33_CFG</code></td>
+<td>The U-Boot binary and its device tree, for the FIP.</td>
+</tr>
+<tr>
+<td><code>BL32</code> and <code>BL32_EXTRA1</code></td>
+<td>The OP-TEE header file and the OP-TEE code file, for the FIP.</td>
+</tr>
+<tr>
+<td><code>CFG_SCP_FIRMWARE</code></td>
+<td>Folder path of the SCP-firmware source.</td>
+</tr>
+<tr>
+<td><code>CFG_SCMI_SCPFW</code></td>
+<td>Switch for the SCMI server inside OP-TEE.</td>
+</tr>
+<tr>
+<td><code>CFG_EMBED_DTB_SOURCE_FILE</code></td>
+<td>The board device tree built into OP-TEE.</td>
+</tr>
+<tr>
+<td><code>dd if= of=</code></td>
+<td>Copy raw data. if is the input, of is the output target.</td>
+</tr>
+<tr>
+<td><code>conv=fsync</code></td>
+<td>Make dd wait until the data is on the card.</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Write all waiting data to the disks.</td>
+</tr>
+<tr>
+<td><code>/dev/disk/by-partlabel/NAME</code></td>
+<td>A safe path that finds a partition by its label.</td>
+</tr>
+<tr>
+<td><code>$WORK</code></td>
+<td>Our main folder, ~/stm32mp2-boot.</td>
+</tr>
+<tr>
+<td><code>$HOME</code></td>
+<td>Your home folder path.</td>
+</tr>
+<tr>
+<td><code>source env.sh</code></td>
+<td>Load the saved settings (WORK and PATH) into this terminal.</td>
+</tr>
+<tr>
+<td><code>export PATH=...</code></td>
+<td>Adds a folder to the command search path for this terminal.</td>
+</tr>
+<tr>
+<td><code>picocom</code></td>
+<td>A serial terminal program.</td>
+</tr>
+<tr>
+<td>115200 8N1</td>
+<td>Serial speed, 8 data bits, no parity, 1 stop bit.</td>
+</tr>
+<tr>
+<td>→</td>
+<td>Arrow in the diagrams. Means: then this stage runs next.</td>
+</tr>
+<tr>
+<td>NOTICE, I/TC, E/TC</td>
+<td>Log prefixes. Notice from TF-A, info from the OP-TEE core, error from the OP-TEE core.</td>
+</tr>
+<tr>
+<td>STM32MP&gt;</td>
+<td>The U-Boot prompt. It waits for your commands.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="end"><b>Thanks for reading</b><p>I'm an embedded Linux engineer in Vilnius, working with Yocto, BSPs, kernels and bootloaders on STM32MP2 and i.MX93. Questions or corrections are welcome.</p><a href="/#contact">Get in touch →</a> &nbsp; <a href="/blog/">More posts →</a></div>
+</article>
+<aside class="toc"><b>On this page</b><a href="#what-you-will-build">What you will build</a><a href="#what-you-need">What you need</a><a href="#the-big-picture">The big picture</a><a href="#our-folder-plan">Our folder plan</a><a href="#step-1-install-the-host-packages">Step 1: Install the host packages</a><a href="#step-2-install-the-cross-compiler-and-set-the-path">Step 2: Install the cross compiler and set the PATH</a><a href="#step-3-check-your-setup">Step 3: Check your setup</a><a href="#step-4-build-u-boot-bl33">Step 4: Build U-Boot (BL33)</a><a href="#step-5-get-scp-firmware">Step 5: Get SCP-firmware</a><a href="#step-6-build-op-tee-bl32">Step 6: Build OP-TEE (BL32)</a><a href="#step-7-prepare-tf-a-bl2-and-bl31">Step 7: Prepare TF-A (BL2 and BL31)</a><a href="#step-8-build-bl2-and-bl31-with-tf-a">Step 8: Build BL2 and BL31 with TF-A</a><a href="#step-9-build-the-fip">Step 9: Build the FIP</a><a href="#step-10-look-at-the-sd-card-and-back-it-up">Step 10: Look at the SD card and back it up</a><a href="#step-11-flash-the-card">Step 11: Flash the card</a><a href="#step-12-boot-and-watch-the-serial-console">Step 12: Boot and watch the serial console</a><a href="#reading-the-boot-log">Reading the boot log</a><a href="#troubleshooting">Troubleshooting</a><a href="#warnings-that-remain-the-board-still-boots">Warnings that remain (the board still boots)</a><a href="#restore-the-original-st-image">Restore the original ST image</a><a href="#what-we-learned">What we learned</a><a href="#symbols-declaration">Symbols declaration</a></aside>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Booting the STM32MP257F-DK From Scratch, ROM Code to U-Boot", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Abdelrahman Abdellatif", "url": "https://abdelrahman-abdellatif.github.io"}, "description": "Build every boot stage of the STM32MP257F-DK yourself (TF-A, OP-TEE and U-Boot), flash them to an SD card and reach the U-Boot prompt. Every command, in order, with the real problems I hit.", "url": "https://abdelrahman-abdellatif.github.io/blog/stm32mp257-boot-from-scratch/"}</script>
+<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/">Home</a> · <a href="/blog/">All posts</a> · <a href="https://github.com/Abdelrahman-Abdellatif">GitHub</a></span></div></footer>
+<script>
+{
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+  const t=b.nextElementSibling.innerText;
+  try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch(e){b.textContent="Select and copy";}
+  setTimeout(()=>b.textContent="Copy",1600);
+}));
+const links=[...document.querySelectorAll(".toc a")];
+const heads=links.map(a=>document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+const spy=()=>{let cur=heads[0];for(const h of heads){if(h.getBoundingClientRect().top<120)cur=h;}links.forEach(a=>a.classList.toggle("on",cur&&a.getAttribute("href")==="#"+cur.id));};
+addEventListener("scroll",spy,{passive:true});spy();
+}
+</script>
+</body>
+</html>

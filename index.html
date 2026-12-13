@@ -323,7 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <span>Robotics &amp; ROS: mechatronics, motion, a robot that answers you.</span>
     </button>
   </div>
-  <div class="skipall"><a href="#overview">Recruiter? Show me everything at once →</a></div>
+  <div class="skipall"><a href="#overview">Recruiter? Show me everything at once →</a><span style="color:var(--line);margin:0 12px">|</span><a href="/blog/">Read the blog →</a></div>
 </section>
 
 <nav class="nav" id="nav" hidden></nav>
@@ -514,7 +514,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div>
       <h1>Abdelrahman Abdellatif</h1>
       <p class="lead" style="margin-top:14px">Embedded engineer with a mechatronics background. Bare-metal firmware on MCUs, plus Yocto, BSPs, kernel and device tree work on 64-bit ARM boards. M.Sc. Computer Engineering student at VILNIUS TECH.</p>
-      <div class="cta"><a class="btn r" href="#embedded">Embedded world</a><a class="btn b" href="#robotics">Robotics world</a><a class="btn" href="#contact">Contact &amp; CV</a></div>
+      <div class="cta"><a class="btn r" href="#embedded">Embedded world</a><a class="btn b" href="#robotics">Robotics world</a><a class="btn" href="/blog/">Blog</a><a class="btn" href="#contact">Contact &amp; CV</a></div>
     </div>
     <div class="skills" id="skills"></div>
   </div></div>
@@ -881,7 +881,7 @@ setProto("I2C");
 
 /* nav */
 const NAVS = [["embedded","Embedded","r"],["robotics","Robotics & ROS","b"],["overview","Overview",""]];
-const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l ${n[2]} ${n[0]===c?'cur':''}" href="#${n[0]}">${esc(n[1])}</a>`).join("") + `<a class="l" href="#contact">Contact</a>`; };
+const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l ${n[2]} ${n[0]===c?'cur':''}" href="#${n[0]}">${esc(n[1])}</a>`).join("") + `<a class="l" href="/blog/">Blog</a><a class="l" href="#contact">Contact</a>`; };
 
 /* boot */
 let bootTimer = null, lastView = null;

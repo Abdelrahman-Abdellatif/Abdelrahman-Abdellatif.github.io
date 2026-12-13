@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Abdelrahman Abdellatif</title>
+<meta name="description" content="Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.">
+<meta name="author" content="Abdelrahman Abdellatif">
+<link rel="canonical" href="https://abdelrahman-abdellatif.github.io/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abdelrahman Abdellatif">
+<meta property="og:title" content="Blog | Abdelrahman Abdellatif">
+<meta property="og:description" content="Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.">
+<meta property="og:url" content="https://abdelrahman-abdellatif.github.io/blog/">
+
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Same night palette as the main site; the blog is a calm reading room off the red world */
+:root{color-scheme:dark;--bg:#06070a;--bg2:#0c0e13;--bg3:#11141b;--line:#1d212b;--ink:#ecebe6;--soft:#cfd0d4;--dim:#9a9ca6;--red:#ff3b4e;--redd:#7a1220;--blue:#3aa0ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(5vw,16px);background:#06070ae6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav a.l{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px}
+.nav a.l:hover,.nav a.l.cur{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:24px}
+footer a{color:var(--dim)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0}
+.meta{color:var(--dim);font-size:15px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nb{white-space:nowrap}
+
+.top{padding:clamp(32px,6vw,72px) 0 8px}
+.top h1{font-size:clamp(36px,5vw,52px);margin:0 0 12px}
+.top p{font-size:19px;color:var(--soft);max-width:60ch;margin:0}
+.posts{display:grid;gap:18px;margin-top:32px}
+.post{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .2s}
+.post:hover{border-color:var(--red)}
+.post .when{color:var(--dim);font-size:14px}
+.post .when b{display:block;color:var(--red);font-weight:600;margin-bottom:4px}
+.post h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.post p{color:var(--soft);margin:0 0 12px}
+.post .go{color:var(--red);font-weight:600;font-size:15px}
+@media(max-width:600px){.post{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="me" href="/">A. Abdellatif</a>
+  <a class="l" href="/#embedded">Embedded</a>
+  <a class="l" href="/#robotics">Robotics &amp; ROS</a>
+  <a class="l cur" href="/blog/">Blog</a>
+  <a class="l" href="/#contact">Contact</a>
+</nav>
+<main class="wrap">
+<header class="top"><h1>Blog</h1><p>Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.</p></header>
+<div class="posts"><a class="post" href="/blog/stm32mp257-boot-from-scratch/">
+  <div class="when"><b>Embedded Linux Series · Part 1</b>13 December 2026<br>21 min read</div>
+  <div><h2>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h2><p>Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p><div><span class="tag">TF-A</span><span class="tag">OP-TEE</span><span class="tag">U-Boot</span><span class="tag">STM32MP2</span><span class="tag">Boot chain</span></div><span class="go">Read the post →</span></div>
+</a></div>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/">Home</a> · <a href="/blog/">All posts</a> · <a href="https://github.com/Abdelrahman-Abdellatif">GitHub</a></span></div></footer>
+
+</body>
+</html>
