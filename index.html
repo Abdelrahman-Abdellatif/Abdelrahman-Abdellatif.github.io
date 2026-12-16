@@ -255,7 +255,7 @@ div.late:hover{border-color:var(--line)}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .sk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .sk h3{font-size:18px;margin-bottom:8px}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
 .ccard{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px;transition:border-color .2s}
 .ccard:hover{border-color:var(--red)}
 .cmain{display:flex;align-items:center;gap:14px;flex:1;text-decoration:none;padding:6px;min-height:56px}
@@ -273,6 +273,95 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:820px){.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.lab{grid-template-columns:minmax(0,1fr)}.robot{min-height:260px}.robot svg{max-width:260px}.two,.journal{grid-template-columns:minmax(0,1fr)}.tabs .jump{margin-left:0}}
 @media(max-width:600px){.pills{grid-template-columns:minmax(0,1fr)}.pill svg{max-width:260px}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .row{grid-template-columns:minmax(0,1fr);gap:4px}.arrow{flex-basis:100%}.layer{grid-template-columns:minmax(0,1fr);gap:4px}.busrow{grid-template-columns:minmax(0,1fr);gap:6px}.ladder{gap:8px}.learn,.vs{grid-template-columns:minmax(0,1fr)}.rung b{font-size:17px}.tabsbar{position:static}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sweep{display:none}}
+
+/* ---------- contact page ---------- */
+.csky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.csky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%)}
+.csky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:cdrift 18s ease-in-out infinite alternate}
+.csky i:nth-child(1){width:46vw;height:46vw;max-width:640px;max-height:640px;left:-14vw;top:-20vw;background:#7a0f22}
+.csky i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:-12vw;bottom:-22vw;background:#0d3a7a;animation-delay:-7s}
+@keyframes cdrift{to{transform:translate(6vw,4vw) scale(1.15)}}
+.chero{position:relative;padding:clamp(44px,7vw,96px) max(5vw,16px) clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
+.chero .wrap{position:relative;z-index:1}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid #2fd3a655;background:#2fd3a614;color:#bff5e6;font-size:14px;font-weight:500}
+.status i{width:9px;height:9px;border-radius:50%;background:#2fd3a6;animation:cping 2s infinite}
+@keyframes cping{0%{box-shadow:0 0 0 0 #2fd3a6aa}70%,100%{box-shadow:0 0 0 10px #2fd3a600}}
+#contact h1{font-size:clamp(48px,7.5vw,92px);margin:20px 0 16px}
+#contact h1 span{background:linear-gradient(90deg,var(--red),#b98bff,var(--blue));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:csheen 8s ease-in-out infinite alternate}
+@keyframes csheen{to{background-position:100% 0}}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.cc{position:relative;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:18px;background:#0c0e13d9;border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.cc:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 22px 44px -26px var(--c)}
+.cc a.ccm{display:flex;align-items:center;gap:16px;flex:1;padding:8px;text-decoration:none;min-height:60px}
+.cc .ci{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;background:color-mix(in srgb,var(--c) 22%,#11141b);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:background .2s}
+.cc:hover .ci{background:var(--c)}
+.cc .ci svg{width:24px;height:24px}
+.cc small{display:block;color:var(--dim);font-size:13px}
+.cc b{display:block;font-weight:600;font-size:16.5px;overflow-wrap:anywhere;line-height:1.35}
+.cc .go{margin-left:auto;padding-left:8px;color:var(--dim);font-size:20px;transition:transform .2s,color .2s}
+.cc:hover .go{transform:translateX(4px);color:#fff}
+.cc .cp{flex:none;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.cc .cp:hover{color:#fff;border-color:var(--c)}
+.cc .cp.ok{color:#2fd3a6;border-color:#2fd3a6}
+.where{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;color:var(--dim);font-size:15px}
+.where span{display:inline-flex;align-items:center;gap:8px}
+.where svg{width:17px;height:17px}
+.where b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.cform{position:relative;padding:clamp(20px,3vw,32px);border-radius:24px;background:linear-gradient(160deg,#141822,#0b0d13 60%);border:1px solid #2a3040;box-shadow:0 30px 80px -30px #000}
+.cform::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),#b98bff,var(--blue))}
+.cform h2{font-size:clamp(24px,2.6vw,30px)}
+.cform>p{color:var(--soft);margin:8px 0 18px;font-size:15.5px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.topics button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #2a3040;background:var(--bg2);color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.topics button:hover{border-color:#b98bff;color:#fff}
+.topics button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--red),#7b4fe0)}
+.cform label{display:block;font-size:14px;color:var(--dim);margin-bottom:14px}
+.cform input,.cform textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #2a3040;background:#07080c;color:var(--ink);font:16px/1.5 Inter,sans-serif;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #3aa0ff33}
+.cform .send{display:flex;align-items:center;width:100%;justify-content:center;gap:10px;min-height:50px;border:0;cursor:pointer;font:600 16px Inter,sans-serif;background:linear-gradient(90deg,var(--red),#7b4fe0);color:#fff;border-radius:12px}
+.cform .send:hover{filter:brightness(1.1)}
+.cform .send svg{width:18px;height:18px}
+.cform small{display:block;color:var(--dim);font-size:13px;margin-top:12px;text-align:center}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.hc{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:var(--bg2);transition:transform .2s,border-color .2s}
+.hc:hover{transform:translateY(-4px);border-color:var(--c)}
+.hc .k{align-self:flex-start;font:600 12.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.hc h3{font-size:22px}
+.hc p{margin:0;color:var(--soft);font-size:15px}
+.hc .go{margin-top:auto;color:#fff;font-weight:600;font-size:15px}
+.hc .go em{font-style:normal;display:inline-block;transition:transform .2s}
+.hc:hover .go em{transform:translateX(5px)}
+.hc.r{--c:var(--red);background:radial-gradient(90% 90% at 0% 0%,#ff3b4e1f,transparent 70%),var(--bg2)}
+.hc.b{--c:var(--blue);background:radial-gradient(90% 90% at 0% 0%,#3aa0ff1f,transparent 70%),var(--bg2)}
+.hc.v{--c:#b98bff;background:radial-gradient(90% 90% at 0% 0%,#b98bff1f,transparent 70%),var(--bg2)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.help{grid-template-columns:1fr}}
+@media(max-width:480px){.cc .ci{width:44px;height:44px}.cc a.ccm{gap:12px}.cc b{font-size:15px}}
+/* ---------- footer ---------- */
+#foot{position:relative;padding:0 max(5vw,16px);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+#foot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--red),#b98bff,var(--blue));opacity:.8}
+#foot .wrap{display:block}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;padding-block:52px 36px}
+.fname{font:700 21px "Chakra Petch",sans-serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.fname img{width:24px;height:24px}
+.fbrand p{color:var(--dim);font-size:15px;line-height:1.6;margin:12px 0 18px;max-width:36ch}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--soft);background:var(--bg3);border:1px solid #2a3040;transition:transform .2s,color .2s,background .2s,border-color .2s}
+.soc a svg{width:19px;height:19px}
+.soc a:hover{transform:translateY(-3px);color:#fff}
+.soc a.in:hover{background:#0a66c2;border-color:#0a66c2}
+.soc a.gh:hover{background:#24292f;border-color:#6e7681}
+.soc a.ml:hover{background:var(--red);border-color:var(--red)}
+.fcol b{display:block;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.fcol a{display:flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:15px;padding:5px 0;transition:color .2s,transform .2s}
+.fcol a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,#2a3040)}
+.fcol a:hover{color:#fff;transform:translateX(3px)}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding-block:20px 28px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.fbot button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid #2a3040;color:var(--soft);border-radius:999px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.fbot button:hover{color:#fff;border-color:var(--blue)}
+.fbot button svg{width:15px;height:15px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.csky i,.status i,#contact h1 span{animation:none}.cc,.hc,.soc a{transition:none}}
 </style>
 </head>
 <body>
@@ -533,17 +622,55 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div></div>
 </section>
 
-<footer class="band" id="foot" hidden style="padding-block:24px"><div class="wrap">
-  <span>© 2026 Abdelrahman Abdellatif</span>
-  <a href="#choose" style="color:var(--dim)">Back to the two capsules</a>
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="view">
+  <div class="chero"><div class="csky" aria-hidden="true"><i></i><i></i></div><div class="wrap cgrid">
+    <div>
+      <span class="status"><i></i>Open to new roles</span>
+      <h1>Let's <span>talk.</span></h1>
+      <p class="lead">Open to embedded systems, Embedded Linux, BSP and robotics roles. Based in Lithuania.</p>
+      <div class="cards" id="contactCards"></div>
+      <div class="where"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Lithuania</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My local time <b id="ltime">--:--</b></span></div>
+    </div>
+    <form class="cform" id="msgForm" novalidate>
+      <h2>Write me a message</h2>
+      <p>Pick a topic and write a few lines. Your own email app opens with everything filled in, so you just press send.</p>
+      <div class="topics" role="group" aria-label="Topic">
+        <button type="button" aria-pressed="true">Job opportunity</button><button type="button" aria-pressed="false">Project idea</button><button type="button" aria-pressed="false">About a blog post</button><button type="button" aria-pressed="false">Just saying hi</button>
+      </div>
+      <label>Your name<input id="mName" autocomplete="name" placeholder="Jane from Company"></label>
+      <label>Message<textarea id="mText" rows="5" placeholder="Hi Abdelrahman, ..."></textarea></label>
+      <button class="send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Open in my email app</button>
+      <small>Nothing is stored on this website. If no email app opens, copy my address from the left.</small>
+    </form>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>What I can help with</h2>
+    <div class="help">
+      <a class="hc r" href="#embedded"><span class="k">Go deep</span><h3>Embedded Systems &amp; Embedded Linux</h3><p>Yocto, BSPs, TF-A, U-Boot, kernel and device tree on STM32MP257F-DK and i.MX93, plus bare-metal STM32 and AVR.</p><span class="go">Enter the red world <em>→</em></span></a>
+      <a class="hc b" href="#robotics"><span class="k">Make it move</span><h3>Robotics &amp; ROS&nbsp;2</h3><p>ROS 2, URDF and ros2_control, and a PX4 swarm UAV project with a mission state machine and failsafe.</p><span class="go">Enter the blue world <em>→</em></span></a>
+      <a class="hc v" href="/blog/"><span class="k">Read first</span><h3>The blog</h3><p>Hands-on write-ups with every command and the real problems I hit, starting with booting the STM32MP257F-DK from scratch.</p><span class="go">Read the blog <em>→</em></span></a>
+    </div>
+  </div></div>
+</section>
+<footer id="foot" hidden><div class="wrap">
+  <div class="fgrid">
+    <div class="fbrand"><a class="fname" href="#choose"><img src="/favicon.svg" alt="">Abdelrahman Abdellatif</a>
+      <p>Embedded Linux engineer in Lithuania. Bootloaders, kernels and Yocto on one side, robotics and ROS&nbsp;2 on the other.</p>
+      <div class="soc"><a class="in" href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a class="gh" href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="ml" href="mailto:abdelrahman0abdellatif@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <nav class="fcol" aria-label="Worlds"><b>Worlds</b><a href="#embedded" style="--c:var(--red)">Embedded world</a><a href="#robotics" style="--c:var(--blue)">Robotics world</a><a href="#overview" style="--c:#b98bff">Everything at once</a></nav>
+    <nav class="fcol" aria-label="More"><b>More</b><a href="/blog/" style="--c:#b98bff">Blog</a><a href="#contact" style="--c:#ffb547">Contact</a><a href="#choose" style="--c:#2fd3a6">The two capsules</a></nav>
+  </div>
+  <div class="fbot"><span>&copy; 2026 Abdelrahman Abdellatif · Hand-made, hosted on GitHub Pages</span><button type="button" id="ftop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button></div>
 </div></footer>
 
 <script>
 {
 const GH = "https://github.com/Abdelrahman-Abdellatif";
 const IC = {
-  in:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  gh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  in:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>',
+  gh:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
   mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 };
 const CONTACT = [
@@ -829,8 +956,21 @@ $("#failsafe").addEventListener("click", () => { lost = !lost; $("#failsafe").te
 setState("ARM");
 
 $("#skills").innerHTML = SKILLS.map(s=>`<div class="sk"><h3>${esc(s[0])}</h3><div style="color:var(--soft);font-size:15px">${esc(s[1])}</div></div>`).join("");
-$("#contactList").innerHTML = CONTACT.map(c=>`<div class="ccard"><a class="cmain" href="${esc(c.href)}" ${c.href.startsWith("http")?'target="_blank" rel="noopener"':''}><span class="cic">${IC[c.ic]}</span><span><small>${esc(c.k)}</small><b>${esc(c.v)}</b></span></a>${c.copy?`<button class="ccopy" data-v="${esc(c.v)}" type="button">Copy</button>`:""}</div>`).join("");
-$("#contactList").addEventListener("click", async e => { const b=e.target.closest(".ccopy"); if(!b) return; try{ await navigator.clipboard.writeText(b.dataset.v); b.textContent="Copied"; }catch(err){ b.textContent="Select it"; } setTimeout(()=>b.textContent="Copy",1600); });
+const CC = {in:"#0a66c2", gh:"#8b949e", mail:"#ff3b4e"};
+const ccHTML = CONTACT.map(c=>`<div class="cc" style="--c:${CC[c.ic]}"><a class="ccm" href="${esc(c.href)}" ${c.href.startsWith("http")?'target="_blank" rel="noopener"':''}><span class="ci">${IC[c.ic]}</span><span><small>${esc(c.k)}</small><b>${esc(c.v)}</b></span>${c.copy?"":'<span class="go">→</span>'}</a>${c.copy?`<button class="cp" data-v="${esc(c.v)}" type="button">Copy</button>`:""}</div>`).join("");
+["#contactList","#contactCards"].forEach(id => { const el=$(id); el.innerHTML = ccHTML; el.addEventListener("click", async e => { const b=e.target.closest(".cp"); if(!b) return; try{ await navigator.clipboard.writeText(b.dataset.v); b.textContent="Copied ✓"; b.classList.add("ok"); }catch(err){ b.textContent="Select it"; } setTimeout(()=>{b.textContent="Copy"; b.classList.remove("ok");},1600); }); });
+const tick = () => { $("#ltime").textContent = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Vilnius"}).format(new Date()); };
+tick(); setInterval(tick, 20000);
+const topics=[...document.querySelectorAll(".topics button")];
+$(".topics").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return; topics.forEach(x=>x.setAttribute("aria-pressed", x===b)); });
+$("#msgForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const topic = (topics.find(x=>x.getAttribute("aria-pressed")==="true")||topics[0]).textContent;
+  const name = $("#mName").value.trim(), text = $("#mText").value.trim();
+  const subject = topic + (name ? " from " + name : "");
+  location.href = "mailto:abdelrahman0abdellatif@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text || "Hi Abdelrahman,\n\n");
+});
+$("#ftop").addEventListener("click", () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}));
 
 /* driver stack trace */
 const setEx = e => { $("#exTitle").textContent = e[0]; $("#exText").textContent = e[1]; $("#exCode").textContent = e[2]; };
@@ -878,7 +1018,7 @@ setProto("I2C");
 
 /* nav */
 const NAVS = [["#choose","About me"],["/blog/","Blog"],["#contact","Contact"]];
-const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l" href="${n[0]}">${esc(n[1])}</a>`).join(""); };
+const drawNav = c => { $("#nav").innerHTML = `<a class="me" href="#choose">A. Abdellatif</a>` + NAVS.map(n=>`<a class="l${n[0]==="#"+c?" cur":""}" href="${n[0]}">${esc(n[1])}</a>`).join(""); };
 
 /* boot */
 let bootTimer = null, lastView = null;
@@ -927,8 +1067,8 @@ $("#qs").addEventListener("click", e => { const b = e.target.closest("button"); 
 say("bot", "Hi! I'm the lab robot. I just came up through ros2 launch. Ask me about Abdelrahman: pick a question below.", true);
 
 /* routing */
-const VIEWS = ["choose","embedded","robotics","overview"];
-const ALIAS = {"bare-metal":"embedded","protocols":"embedded","contact":"overview"};
+const VIEWS = ["choose","embedded","robotics","overview","contact"];
+const ALIAS = {"bare-metal":"embedded","protocols":"embedded"};
 const route = () => {
   const raw = location.hash.slice(1) || "choose";
   let h = ALIAS[raw] || raw; if (!VIEWS.includes(h)) h = "choose";
@@ -946,7 +1086,7 @@ const route = () => {
   } else clearTimeout(bootTimer);
   if (h === "robotics") { if (lastView !== "robotics") runLaunch(); } else clearTimeout(launchT);
   lastView = h;
-  const target = {protocols:"#protocols", contact:"#contactBand"}[raw];
+  const target = {protocols:"#protocols"}[raw];
   if (target) setTimeout(()=>$(target).scrollIntoView({behavior:reduce?"auto":"smooth"}), 30);
   else if (raw === "bare-metal" && !$("#kspace").hidden) setTimeout(()=>$(".tabsbar").scrollIntoView({behavior:reduce?"auto":"smooth"}), 30);
   else if (raw !== "bare-metal") scrollTo(0,0);
