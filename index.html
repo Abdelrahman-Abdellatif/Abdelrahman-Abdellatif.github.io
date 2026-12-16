@@ -377,6 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.csky i,.status i,#contact h1 span{animation:none}.cc,.hc,.soc a{transition:none}}
 </style>
+<script data-goatcounter="https://abdellatif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="flash" id="flash"></div>
@@ -1106,6 +1107,8 @@ const route = () => {
   else if (raw !== "bare-metal") scrollTo(0,0);
 };
 addEventListener("hashchange", route);
+/* count each world (#embedded, #robotics, #contact ...) as its own page in GoatCounter */
+addEventListener("hashchange", () => { if (window.goatcounter && goatcounter.count) goatcounter.count({path: "/" + location.hash}); });
 $("#tabLinux").classList.add("cur");
 
 document.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {

@@ -135,6 +135,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
+<script data-goatcounter="https://abdellatif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 /* Same night palette as the main site, with the red and blue of the two capsules carried into the blog */
 :root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--line2:#2a3040;--ink:#eeede8;--soft:#c9ccd4;--dim:#8f929d;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547;--grad:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}
