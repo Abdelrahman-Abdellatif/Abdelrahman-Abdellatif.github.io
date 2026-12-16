@@ -17,69 +17,167 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* Same night palette as the main site, with the red and blue of the two capsules carried into the blog */
-:root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--ink:#eeede8;--soft:#d0d2d8;--dim:#9a9ca6;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547}
+:root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--line2:#2a3040;--ink:#eeede8;--soft:#c9ccd4;--dim:#8f929d;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547;--grad:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px);background:#07080ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
-.nav a.l{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px}
+svg{display:block}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:30;display:flex;gap:6px 22px;align-items:center;padding:12px max(4vw,16px);background:#07080cd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .me{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav .me img{width:22px;height:22px}
+.nav a.l{white-space:nowrap;text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px;position:relative}
 .nav a.l:hover,.nav a.l.cur{color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav a.l.cur::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--grad)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
 .nb{white-space:nowrap}
-.tag{display:inline-block;font-size:13px;line-height:1.5;padding:2px 11px;border-radius:999px;margin:0 6px 6px 0;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:72px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:24px}
-footer a{color:var(--dim)}
+.tag{display:inline-block;font-size:13px;line-height:1.5;padding:2px 11px;border-radius:999px;margin:0 6px 6px 0;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.ico{display:inline-grid;place-items:center}
+.ico svg{width:18px;height:18px}
+/* animated backdrop used by both page headers */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%)}
+.sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.sky i:nth-child(1){width:46vw;height:46vw;max-width:640px;max-height:640px;left:-12vw;top:-22vw;background:#7a0f22}
+.sky i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:-10vw;bottom:-24vw;background:#0d3a7a;animation-delay:-6s}
+.sky i:nth-child(3){width:22vw;height:22vw;max-width:320px;max-height:320px;left:45%;top:10%;background:#3b1f7a;opacity:.35;animation-delay:-12s}
+@keyframes drift{to{transform:translate(6vw,4vw) scale(1.15)}}
+/* footer */
+.ft{position:relative;margin-top:96px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.ft::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--grad);opacity:.8}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;padding-block:56px 40px}
+.ft-name{font:700 22px "Chakra Petch",sans-serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.ft-name img{width:26px;height:26px}
+.ft-brand p{color:var(--dim);font-size:15px;line-height:1.6;margin:12px 0 18px;max-width:34ch}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--soft);background:var(--bg3);border:1px solid var(--line2);transition:transform .2s,color .2s,border-color .2s,background .2s}
+.soc a svg{width:19px;height:19px}
+.soc a:hover{transform:translateY(-3px);color:#fff}
+.soc a.in:hover{background:#0a66c2;border-color:#0a66c2}
+.soc a.gh:hover{background:#24292f;border-color:#6e7681}
+.soc a.ml:hover{background:var(--red);border-color:var(--red)}
+.ft-col b,.ft-new b{display:block;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.ft-col a{display:flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:15px;padding:5px 0;transition:color .2s,transform .2s}
+.ft-col a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--line2));transition:background .2s}
+.ft-col a:hover{color:#fff;transform:translateX(3px)}
+.ft-col a:hover::before{background:var(--grad)}
+.ft-new a{display:block;text-decoration:none;color:inherit;padding:16px;border-radius:14px;border:1px solid var(--line2);background:var(--bg3);transition:border-color .2s,transform .2s}
+.ft-new a:hover{border-color:var(--violet);transform:translateY(-2px)}
+.ft-new small{display:block;color:var(--red);font-size:12.5px;font-weight:600;margin-bottom:6px}
+.ft-new span{display:block;font:600 16px/1.3 "Chakra Petch",sans-serif;color:var(--ink)}
+.ft-bot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding-block:20px 28px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.ft-bot button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line2);color:var(--soft);border-radius:999px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.ft-bot button:hover{color:#fff;border-color:var(--blue)}
+.ft-bot button svg{width:15px;height:15px}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr;gap:32px}.ft-brand,.ft-new{grid-column:1/-1}}
+@media(max-width:420px){.nav{gap:14px}.nav a.l{font-size:14px}.nav .me img{display:none}}
+@media(max-width:480px){.ft-grid{grid-template-columns:1fr 1fr;padding-block:40px 28px}}
+/* gentle reveal on scroll (only when JS runs, so the page never hides text without it) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:20;background:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}
-.top{position:relative;padding:clamp(36px,6vw,80px) 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(50% 140% at 0% 0%,#3a0812 0%,transparent 65%),radial-gradient(45% 120% at 100% 100%,#082447 0%,transparent 65%),var(--bg)}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}
-.series{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(90deg,#c41a2e,#6b3bd6);border-radius:999px;padding:4px 14px}
-.top h1{font-size:clamp(32px,5vw,54px);margin:16px 0 14px;max-width:22ch}
-.top .desc{font-size:19px;color:var(--soft);max-width:62ch;margin:0 0 18px}
-.byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;color:var(--dim);font-size:15px}
-.byline .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 15px "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(135deg,var(--red),var(--blue))}
-.byline b{color:var(--ink);font-weight:600}
-.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.share a,.share button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--soft);font:500 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.share a:hover,.share button:hover{border-color:var(--blue);color:#fff}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;align-items:start;padding-top:36px}
-.toc{position:sticky;top:88px;font-size:14px;max-height:calc(100vh - 110px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
-.toc b{display:block;font-family:"Chakra Petch",sans-serif;font-size:15px;margin-bottom:8px}
-.toc a{display:block;color:var(--dim);text-decoration:none;padding:5px 0 5px 12px;line-height:1.35;border-left:2px solid var(--line)}
-.toc a:hover{color:var(--ink)}
-.toc a.on{color:#fff;border-left-color:var(--red)}
-article{max-width:76ch}
-article h2{font-size:clamp(24px,3vw,32px);margin:56px 0 14px;padding-top:4px}
-article h2.step{display:flex;align-items:center;gap:14px}
-article h2 .num{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--red),var(--violet))}
-article h3{font-size:21px;margin:36px 0 10px;color:#ffd3d8}
+.cover{position:relative;border-radius:22px;padding:26px 26px 22px;background:linear-gradient(160deg,#151824,#0b0d14 60%);border:1px solid var(--line2);box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff06 inset;overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 0% 0%,#ff3b4e2e,transparent 70%),radial-gradient(70% 60% at 100% 100%,#3aa0ff2e,transparent 70%)}
+.cover .big{position:absolute;right:14px;top:-6px;z-index:-1;font:700 130px/1 "Chakra Petch",sans-serif;color:transparent;-webkit-text-stroke:1px #ffffff14}
+.cover .hd{display:flex;align-items:center;gap:8px;font:500 12.5px "JetBrains Mono",monospace;color:var(--dim);margin-bottom:18px;letter-spacing:.04em}
+.cover .hd .led{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pipe li{position:relative;display:flex;align-items:center;gap:14px;padding:0 0 18px}
+.pipe li:last-child{padding-bottom:0}
+.pipe li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line2)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;width:2px;height:0;background:linear-gradient(var(--red),var(--blue));animation:flow var(--T) linear infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe .n{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:var(--dim);background:var(--bg);border:1px solid var(--line2);animation:lit var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe b{font:600 17px "Chakra Petch",sans-serif;color:var(--soft);animation:txt var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe small{margin-left:auto;font:500 11.5px "JetBrains Mono",monospace;color:#5f6370;opacity:0;animation:ok var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+@keyframes lit{0%{color:var(--dim);background:var(--bg);border-color:var(--line2);box-shadow:none}4%,80%{color:#fff;background:linear-gradient(135deg,var(--red),var(--violet));border-color:transparent;box-shadow:0 0 18px #ff3b4e66}92%,100%{color:var(--dim);background:var(--bg);border-color:var(--line2);box-shadow:none}}
+@keyframes txt{0%{color:var(--soft)}4%,80%{color:#fff}92%,100%{color:var(--soft)}}
+@keyframes ok{0%,3%{opacity:0}6%,80%{opacity:1;color:var(--mint)}92%,100%{opacity:0}}
+@keyframes flow{0%{height:0;opacity:1}8%,80%{height:calc(100% - 34px);opacity:1}92%,100%{height:calc(100% - 34px);opacity:0}}
+.cover .ft2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px dashed var(--line2);font:500 12px "JetBrains Mono",monospace;color:#6c707c}
+.cover .ft2 span:last-child{color:var(--mint)}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:var(--grad);box-shadow:0 0 12px #b98bff99}
+.hero{position:relative;padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.series{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#fff;background:linear-gradient(90deg,#c41a2e,#6b3bd6);border-radius:999px;padding:5px 14px;text-decoration:none}
+.hero h1{font-size:clamp(32px,4.4vw,62px);margin:18px 0 16px}
+.hero h1 .gr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .desc{font-size:clamp(17px,1.4vw,20px);color:var(--soft);max-width:60ch;margin:0 0 26px;line-height:1.65}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;color:var(--dim);font-size:15px}
+.byline .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(135deg,var(--red),var(--blue))}
+.byline .who{display:flex;flex-direction:column;line-height:1.35}
+.byline .who b{color:var(--ink);font-weight:600}
+.byline .meta{display:flex;gap:14px}
+.byline .meta span{display:inline-flex;align-items:center;gap:6px}
+.byline .meta svg{width:15px;height:15px}
+.byline .sep{width:1px;height:28px;background:var(--line2)}
+.share{display:flex;gap:8px}
+.share a,.share button{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line2);background:#0d0f15b3;color:var(--soft);cursor:pointer;transition:all .2s;position:relative}
+.share svg{width:18px;height:18px}
+.share a:hover{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.share button:hover{border-color:var(--blue);color:#fff}
+.share button.ok{border-color:var(--mint);color:var(--mint)}
+/* body: contents on the left, the article in the middle, reading progress on the right */
+.wrap.layout{max-width:1640px}
+.layout{display:grid;grid-template-columns:250px minmax(0,820px) 220px;justify-content:center;gap:clamp(32px,3.5vw,64px);align-items:start;padding-top:48px}
+.toc{position:sticky;top:92px;max-height:calc(100vh - 116px);overflow:auto;scrollbar-width:thin;font-size:14px;padding-right:6px}
+.toc b{display:block;font:600 12.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 12px 12px}
+.toc a{display:flex;gap:10px;align-items:baseline;color:var(--dim);text-decoration:none;padding:6px 10px;line-height:1.35;border-radius:9px;transition:color .2s,background .2s}
+.toc a:hover{color:var(--ink);background:var(--bg2)}
+.toc a .k{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:600 11px "JetBrains Mono",monospace;background:var(--bg3);border:1px solid var(--line2);color:var(--dim);transform:translateY(-1px);transition:all .2s}
+.toc a .k.d{width:22px;background:none;border:0;font-size:16px;line-height:1;color:var(--line2)}
+.toc a.done{color:#6c707c}
+.toc a.done .k{background:#2fd3a61f;border-color:#2fd3a655;color:var(--mint)}
+.toc a.on{color:#fff;background:linear-gradient(90deg,#ff3b4e22,transparent)}
+.toc a.on .k{background:linear-gradient(135deg,var(--red),var(--violet));border-color:transparent;color:#fff}
+.toc a.on .k.d{background:none;color:var(--red)}
+.rail{position:sticky;top:92px;display:flex;flex-direction:column;gap:16px}
+.ring{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);text-align:center}
+.ring svg{width:120px;height:120px;margin:0 auto 10px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--bg3)}
+.ring .fg{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .25s}
+.ring .pct{position:relative;margin-top:-92px;height:82px;font:700 26px "Chakra Petch",sans-serif}
+.ring .now{color:var(--dim);font-size:13.5px;line-height:1.4;min-height:38px}
+.ring .now b{display:block;color:var(--ink);font-weight:600}
+.rail .share{justify-content:center}
+article{font-size:18px;line-height:1.8}
+article>*:first-child{margin-top:0}
+article h2{font-size:clamp(25px,2.4vw,32px);margin:72px 0 16px;scroll-margin-top:90px}
+article h2.step{display:flex;align-items:center;gap:16px}
+article h2 .num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--red),var(--violet));box-shadow:0 8px 24px -8px #ff3b4e88}
+article h2 .of{display:block;font:500 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+article h3{font-size:21px;margin:40px 0 10px;color:#fff}
 article p,article li{color:var(--soft)}
 article strong{color:#fff}
-article ul,article ol{padding-left:22px}
-article li{margin-bottom:6px}
+article a{text-decoration-color:#3aa0ff66;text-underline-offset:3px}
+article ul,article ol{padding-left:24px}
+article li{margin-bottom:8px}
 article li::marker{color:var(--red)}
-article :not(pre)>code{font:14.5px "JetBrains Mono",ui-monospace,monospace;background:#1b1420;border:1px solid #3a2531;border-radius:6px;padding:1px 6px;color:#ff9fb0;overflow-wrap:anywhere}
-.ar{font-size:26px;color:#fff;text-align:center;margin:8px 0 28px;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif}
+article :not(pre)>code{font:.84em "JetBrains Mono",ui-monospace,monospace;background:#171a24;border:1px solid var(--line2);border-radius:6px;padding:2px 6px;color:#ffb3c0;overflow-wrap:anywhere}
+.ar{font-size:28px;color:#fff;text-align:center;margin:0 0 32px;font-family:"Amiri","Noto Naskh Arabic","Geeza Pro",serif}
 /* editor windows */
-.win{margin:22px 0;border-radius:12px;overflow:hidden;background:#1e1f26;border:1px solid #2e303a;box-shadow:0 18px 40px -18px #000}
-.win .bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#2a2c35;border-bottom:1px solid #22242c}
+.win{margin:26px 0;border-radius:14px;overflow:hidden;background:#1e1f26;border:1px solid #2e303a;box-shadow:0 24px 50px -24px #000}
+.win .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#2a2c35;border-bottom:1px solid #22242c}
 .win .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
 .win .bar i:nth-child(2){background:#febc2e}
 .win .bar i:nth-child(3){background:#28c840}
 .win .bar span{flex:1;text-align:center;color:#a7a9b4;font:500 13px Inter,sans-serif}
-.win .copy{background:#383b46;border:0;color:#d6d8e0;border-radius:7px;padding:3px 10px;font:500 12.5px Inter,sans-serif;cursor:pointer;min-height:28px}
+.win .copy{background:#383b46;border:0;color:#d6d8e0;border-radius:7px;padding:3px 10px;font:500 12.5px Inter,sans-serif;cursor:pointer;min-height:28px;transition:background .2s}
 .win .copy:hover{background:#4a4e5c;color:#fff}
-.win pre{margin:0;padding:16px 18px;overflow-x:auto}
-.win code{font:14px/1.65 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea;white-space:pre}
+.win .copy.ok{background:#1f6f55;color:#fff}
+.win pre{margin:0;padding:18px 20px;overflow-x:auto}
+.win code{display:block;width:max-content;min-width:100%;font:14.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:#e6e6ea;white-space:pre}
 .win.out{background:#111216}
 .win.out code{color:#b9f6ca}
 /* Xcode-like dark colours */
@@ -96,49 +194,99 @@ article :not(pre)>code{font:14.5px "JetBrains Mono",ui-monospace,monospace;backg
 .win .o,.win .p{color:#c9c9d1}
 .win .err{color:#ff8a8a}
 /* tables */
-.tbl{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:24px 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
 th{background:linear-gradient(90deg,#2a0d16,#101a33);color:#fff;font-weight:600;white-space:nowrap}
 td{color:var(--soft)}
 tbody tr:nth-child(even) td{background:#0c0e14}
+tbody tr:hover td{background:#131722}
 tr:last-child td{border-bottom:0}
-blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);background:#1a1508;border-radius:0 12px 12px 0;color:var(--soft)}
-.end{margin-top:60px;padding:24px;border-radius:16px;background:linear-gradient(135deg,#1a0a10,#0a1426);border:1px solid var(--line)}
-.end b{font-family:"Chakra Petch",sans-serif;font-size:21px;display:block;margin-bottom:6px}
-.end p{margin:0 0 14px;color:var(--soft)}
-.end .row{display:flex;flex-wrap:wrap;gap:10px}
-.end a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:var(--bg3);border:1px solid var(--line)}
-.end a.pri{background:linear-gradient(90deg,var(--red),var(--violet));border:0}
-.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
-.totop.show{opacity:1;pointer-events:auto}
-@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
-@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px 10px}.win code{font-size:13px}article h2 .num{width:38px;height:38px;font-size:18px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+blockquote{margin:24px 0;padding:16px 20px;border-left:4px solid var(--amber);background:#17140b;border-radius:0 14px 14px 0;color:var(--soft)}
+blockquote p{margin:0}
+.filed{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.filed span.l{color:var(--dim);font-size:14px;margin-right:6px}
+.end{margin-top:28px;padding:clamp(22px,3vw,34px);border-radius:20px;background:linear-gradient(135deg,#1a0a10,#0a1426);border:1px solid var(--line2);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.end .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 22px "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(135deg,var(--red),var(--blue));box-shadow:0 0 0 4px #ffffff10}
+.end b{font-family:"Chakra Petch",sans-serif;font-size:22px;display:block;margin-bottom:4px;color:#fff}
+.end p{margin:0;color:var(--soft);font-size:16px;line-height:1.65}
+.end .row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.end .row a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:var(--bg3);border:1px solid var(--line2);transition:transform .2s,border-color .2s}
+.end .row a:hover{transform:translateY(-2px);border-color:var(--violet)}
+.end .row a.pri{background:linear-gradient(90deg,var(--red),var(--violet));border:0}
+.end .row svg{width:17px;height:17px}
+/* phone and tablet: a floating "Contents" pill that opens a sheet */
+.pill{display:none;position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);z-index:35;max-width:calc(100vw - 32px);align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--line2);background:#141821eb;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 12px 40px -10px #000;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.pill.show{transform:translate(-50%,0)}
+.pill .pi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--violet))}
+.pill .pi svg{width:16px;height:16px}
+.pill .pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill .pp{color:var(--dim);font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:#000a;animation:fade .25s}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--bg2);border-top:1px solid var(--line2);border-radius:22px 22px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));animation:slide .3s cubic-bezier(.2,.9,.3,1)}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line2);margin:4px auto 10px}
+.sheet .hd2{position:sticky;top:-10px;z-index:1;background:var(--bg2);padding-top:6px!important;display:flex;justify-content:space-between;align-items:center;padding:0 6px 8px}
+.sheet .hd2 b{font:700 18px "Chakra Petch",sans-serif}
+.sheet .hd2 button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--bg3);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.sheet .hd2 svg{width:18px;height:18px}
+.sheet .toc{position:static;max-height:none;overflow:visible;font-size:15.5px}
+.sheet .toc a{padding:10px}
+.sheet .toc b{display:none}
+@keyframes fade{from{opacity:0}}
+@keyframes slide{from{transform:translateY(100%)}}
+@media(max-width:1320px){.layout{grid-template-columns:240px minmax(0,820px)}.rail{display:none}}
+@media(max-width:1040px){
+  .layout{grid-template-columns:minmax(0,760px)}
+  .layout>.toc{display:none}
+  .pill{display:flex}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .cover{max-width:560px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  article{font-size:17px;line-height:1.75}
+  article h2{margin-top:56px}
+  table{font-size:14px}th,td{padding:9px 11px}
+  .win{margin-inline:-4px}.win pre{padding:14px}.win code{font-size:13px}
+  article h2 .num{width:40px;height:40px;font-size:18px;border-radius:12px}
+  .byline .sep{display:none}
+  .cover{padding:20px 18px 16px}
+  .cover .big{font-size:96px}
+  .pipe li{padding-bottom:12px}
+  .pipe b{font-size:15.5px}
+  .end{grid-template-columns:1fr}
+  .end .av{width:52px;height:52px;font-size:18px}
+  .end .row a{flex:1 1 auto;justify-content:center}
+}
 
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="me" href="/">A. Abdellatif</a>
+  <a class="me" href="/"><img src="/favicon.svg" alt="">A. Abdellatif</a>
   <a class="l" href="/#choose">About me</a>
   <a class="l cur" href="/blog/">Blog</a>
   <a class="l" href="/#contact">Contact</a>
 </nav>
 <div class="progress" aria-hidden="true"></div>
-<header class="top"><div class="wrap">
-  <span class="series">Embedded Linux Series · Part 1</span>
-  <h1>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h1>
-  <p class="desc">Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p>
-  <div class="byline"><span class="av">AA</span><span><b>Abdelrahman Abdellatif</b> · 13 December 2026 · 21 min read</span></div>
-  <div style="margin-top:14px"><span class="tag" style="--c:#ff3b4e">TF-A</span><span class="tag" style="--c:#ff3b4e">OP-TEE</span><span class="tag" style="--c:#ff3b4e">U-Boot</span><span class="tag" style="--c:#ff3b4e">STM32MP2</span><span class="tag" style="--c:#2fd3a6">Boot chain</span></div>
-  <div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabdelrahman-abdellatif.github.io%2Fblog%2Fstm32mp257-boot-from-scratch%2F" target="_blank" rel="noopener">Share on LinkedIn</a><button id="copyLink" type="button">Copy link</button></div>
+<header class="hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
+  <div>
+    <a class="series" href="/blog/">Embedded Linux Series · Part 1</a>
+    <h1>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, <span class="gr">ROM Code to <span class="nb">U-Boot</span></span></h1>
+    <p class="desc">Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p>
+    <div class="byline"><span class="av">AA</span><span class="who"><b>Abdelrahman Abdellatif</b><span class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>13 December 2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>21 min read</span></span></span><span class="sep"></span><div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabdelrahman-abdellatif.github.io%2Fblog%2Fstm32mp257-boot-from-scratch%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><button class="copylink" type="button" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>
+  </div>
+  <div class="cover" aria-hidden="true" style="--S:.7s;--T:5.7s"><span class=big>01</span><div class="hd"><span class="led"></span>Embedded Linux Series</div><ol class="pipe"><li style="--i:0"><span class="n">01</span><b>ROM code</b><small>OK</small></li><li style="--i:1"><span class="n">02</span><b>BL2</b><small>OK</small></li><li style="--i:2"><span class="n">03</span><b>BL31</b><small>OK</small></li><li style="--i:3"><span class="n">04</span><b>BL32</b><small>OK</small></li><li style="--i:4"><span class="n">05</span><b>BL33</b><small>OK</small></li></ol><div class="ft2"><span>5 stages · boot chain</span><span>ready ▍</span></div></div>
 </div></header>
 <div class="wrap layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-you-will-build"><span class="k d">·</span><span>What you will build</span></a><a href="#what-you-need"><span class="k d">·</span><span>What you need</span></a><a href="#the-big-picture"><span class="k d">·</span><span>The big picture</span></a><a href="#our-folder-plan"><span class="k d">·</span><span>Our folder plan</span></a><a href="#step-1-install-the-host-packages"><span class="k">1</span><span>Install the host packages</span></a><a href="#step-2-install-the-cross-compiler-and-set-the-path"><span class="k">2</span><span>Install the cross compiler and set the PATH</span></a><a href="#step-3-check-your-setup"><span class="k">3</span><span>Check your setup</span></a><a href="#step-4-build-u-boot-bl33"><span class="k">4</span><span>Build U-Boot (BL33)</span></a><a href="#step-5-get-scp-firmware"><span class="k">5</span><span>Get SCP-firmware</span></a><a href="#step-6-build-op-tee-bl32"><span class="k">6</span><span>Build OP-TEE (BL32)</span></a><a href="#step-7-prepare-tf-a-bl2-and-bl31"><span class="k">7</span><span>Prepare TF-A (BL2 and BL31)</span></a><a href="#step-8-build-bl2-and-bl31-with-tf-a"><span class="k">8</span><span>Build BL2 and BL31 with TF-A</span></a><a href="#step-9-build-the-fip"><span class="k">9</span><span>Build the FIP</span></a><a href="#step-10-look-at-the-sd-card-and-back-it-up"><span class="k">10</span><span>Look at the SD card and back it up</span></a><a href="#step-11-flash-the-card"><span class="k">11</span><span>Flash the card</span></a><a href="#step-12-boot-and-watch-the-serial-console"><span class="k">12</span><span>Boot and watch the serial console</span></a><a href="#reading-the-boot-log"><span class="k d">·</span><span>Reading the boot log</span></a><a href="#troubleshooting"><span class="k d">·</span><span>Troubleshooting</span></a><a href="#warnings-that-remain-the-board-still-boots"><span class="k d">·</span><span>Warnings that remain (the board still boots)</span></a><a href="#restore-the-original-st-image"><span class="k d">·</span><span>Restore the original ST image</span></a><a href="#what-we-learned"><span class="k d">·</span><span>What we learned</span></a><a href="#symbols-declaration"><span class="k d">·</span><span>Symbols declaration</span></a></nav>
 <article>
 <p dir="rtl" lang="ar" class="ar">بسم الله الرحمن الرحيم</p>
 <p>In this post we build every boot stage of the STM32MP257F-DK ourselves (TF-A, OP-TEE and U-Boot), copy them to an SD card, and watch our own U-Boot start on the serial console. Every command is here, in order, and every step tells you what you should see.</p>
-<h2 id="what-you-will-build">What you will build</h2>
+<h2 id="what-you-will-build" data-name="What you will build">What you will build</h2>
 <p>A boot chain made only of files you compiled yourself:</p>
 <ul>
 <li>BL2 and BL31 from Trusted Firmware-A (TF-A)</li>
@@ -147,7 +295,7 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li>One FIP file that holds everything except BL2</li>
 </ul>
 <p>At the end the serial console shows the <code>STM32MP&gt;</code> prompt.</p>
-<h2 id="what-you-need">What you need</h2>
+<h2 id="what-you-need" data-name="What you need">What you need</h2>
 <ul>
 <li>An STM32MP257F-DK board</li>
 <li>A microSD card and a card reader for your PC</li>
@@ -155,9 +303,9 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li>A PC with Ubuntu 24.04 and an internet connection, with at least 5 GB of free disk space</li>
 <li>An SD card that already has ST’s Starter Package image on it. We keep its partitions and only replace the boot files (step 10 explains why)</li>
 </ul>
-<h2 id="the-big-picture">The big picture</h2>
+<h2 id="the-big-picture" data-name="The big picture">The big picture</h2>
 <p>This is the path from power on to U-Boot:</p>
-<div class="win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Power on
+<div class="rv win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Power on
   → ROM code      (inside the chip, cannot be changed)
   → BL2           (TF-A first stage, runs from SYSRAM)
   → BL31          (secure monitor, EL3)
@@ -173,7 +321,7 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 </ul>
 <h3 id="what-are-bl2-bl31-bl32-and-bl33">What are BL2, BL31, BL32 and BL33?</h3>
 <p>The name means boot loader stage number N.</p>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Stage</th>
@@ -222,7 +370,7 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li>The DDR PHY firmware (lpddr4_pmu_train.bin)</li>
 </ul>
 <p>So two files go to the SD card:</p>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -244,7 +392,7 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 </tbody>
 </table></div>
 <h3 id="what-are-the-privilege-levels">What are the privilege levels?</h3>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Level</th>
@@ -285,9 +433,9 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li><strong>DDR PHY firmware.</strong> The LPDDR4 RAM must be trained before it works. BL2 uses ST’s lpddr4_pmu_train.bin for this.</li>
 <li><strong>SCP-firmware.</strong> On STM32MP2, U-Boot and Linux cannot touch some clocks and resets directly. They ask the secure side through SCMI, and OP-TEE answers. OP-TEE uses the SCP-firmware project as its SCMI server. Without it the board resets in a loop (see the troubleshooting table).</li>
 </ul>
-<h2 id="our-folder-plan">Our folder plan</h2>
+<h2 id="our-folder-plan" data-name="Our folder plan">Our folder plan</h2>
 <p>We keep three things apart: the compiler, the source code, and the final output files. Every build step ends by copying its result into its own folder under out/.</p>
-<div class="win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>~/stm32mp2-boot/
+<div class="rv win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>~/stm32mp2-boot/
   env.sh            (sets PATH and WORK for every new terminal)
   toolchain/        (the cross compiler)
   src/              (every git clone)
@@ -300,24 +448,24 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
     optee/
     tfa/
     sd-backup/</code></pre></div>
-<h2 id="step-1-install-the-host-packages" class="step"><span class="num">1</span>Install the host packages</h2>
+<h2 id="step-1-install-the-host-packages" data-name="Install the host packages" class="step"><span class="num">1</span><span><span class="of">Step 1 of 12</span>Install the host packages</span></h2>
 <p>These are the tools that the builds need on your PC.</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">sudo</span> <span class="cmd">apt</span><span class="w"> </span>update
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">sudo</span> <span class="cmd">apt</span><span class="w"> </span>update
 <span class="cmd">sudo</span> <span class="cmd">apt</span><span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>build-essential<span class="w"> </span>make<span class="w"> </span>bison<span class="w"> </span>flex<span class="w"> </span>bc<span class="w"> </span>libssl-dev<span class="w"> </span>libgnutls28-dev<span class="w"> </span>libncurses-dev<span class="w"> </span>python3<span class="w"> </span>python3-dev<span class="w"> </span>python3-setuptools<span class="w"> </span>python3-pyelftools<span class="w"> </span>python3-cryptography<span class="w"> </span>swig<span class="w"> </span>device-tree-compiler<span class="w"> </span>uuid-dev<span class="w"> </span>gdisk<span class="w"> </span>picocom<span class="w"> </span>wget<span class="w"> </span>xz-utils<span class="w"> </span>gcc-arm-none-eabi</code></pre></div>
 <p>Check the 32-bit compiler (OP-TEE needs it):</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">arm-none-eabi-gcc</span><span class="w"> </span>--version</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">arm-none-eabi-gcc</span><span class="w"> </span>--version</code></pre></div>
 <p>You should see a version line, for example 13.2.1.</p>
-<h2 id="step-2-install-the-cross-compiler-and-set-the-path" class="step"><span class="num">2</span>Install the cross compiler and set the PATH</h2>
+<h2 id="step-2-install-the-cross-compiler-and-set-the-path" data-name="Install the cross compiler and set the PATH" class="step"><span class="num">2</span><span><span class="of">Step 2 of 12</span>Install the cross compiler and set the PATH</span></h2>
 <p>Your PC is x86 and the board is 64-bit Arm. So we need a cross compiler: a compiler that runs on your PC and makes code for the board. We use the Bootlin aarch64 glibc stable toolchain.</p>
 <p>Create the folder plan and download the compiler:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORK</span><span class="o">=</span><span class="nv">$HOME</span>/stm32mp2-boot
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORK</span><span class="o">=</span><span class="nv">$HOME</span>/stm32mp2-boot
 <span class="cmd">mkdir</span><span class="w"> </span>-p<span class="w"> </span><span class="nv">$WORK</span>/toolchain<span class="w"> </span><span class="nv">$WORK</span>/src<span class="w"> </span><span class="nv">$WORK</span>/out/uboot<span class="w"> </span><span class="nv">$WORK</span>/out/optee<span class="w"> </span><span class="nv">$WORK</span>/out/tfa<span class="w"> </span><span class="nv">$WORK</span>/out/sd-backup
 <span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/toolchain
 <span class="cmd">wget</span><span class="w"> </span>https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz
 <span class="cmd">tar</span><span class="w"> </span>xf<span class="w"> </span>aarch64--glibc--stable-2026.08-1.tar.xz</code></pre></div>
 <p>If the link no longer works, open toolchains.bootlin.com, pick architecture aarch64, libc glibc, and the stable version, then download the tar.xz from there. If your version differs, change the folder name in the next commands.</p>
 <p>Now save the settings in a small file, so every new terminal can load them with one command:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cat</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORK</span>/env.sh<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cat</span><span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORK</span>/env.sh<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">export WORK=$HOME/stm32mp2-boot</span>
 <span class="s">export PATH=$PATH:$WORK/toolchain/aarch64--glibc--stable-2026.08-1/bin</span>
 <span class="s">EOF</span>
@@ -326,15 +474,15 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <span class="cmd">aarch64-buildroot-linux-gnu-gcc</span><span class="w"> </span>--version</code></pre></div>
 <p>You should see a line with aarch64-buildroot-linux-gnu-gcc and version 15.3.0. The export only lasts for the current terminal, so run <code>source ~/stm32mp2-boot/env.sh</code> in every new terminal before you build.</p>
 <p>The compiler name has a prefix, aarch64-buildroot-linux-gnu-. Every build below passes this prefix in a variable called CROSS_COMPILE.</p>
-<h2 id="step-3-check-your-setup" class="step"><span class="num">3</span>Check your setup</h2>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
+<h2 id="step-3-check-your-setup" data-name="Check your setup" class="step"><span class="num">3</span><span><span class="of">Step 3 of 12</span>Check your setup</span></h2>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
 <span class="nb">echo</span><span class="w"> </span><span class="nv">$WORK</span>
 <span class="cmd">ls</span><span class="w"> </span><span class="nv">$WORK</span>
 <span class="cmd">which</span><span class="w"> </span>aarch64-buildroot-linux-gnu-gcc</code></pre></div>
 <p>You should see the folders toolchain, src, out and the file env.sh, and a path inside toolchain for the compiler. If the last command prints nothing, the PATH line is wrong. Fix that before you go on.</p>
-<h2 id="step-4-build-u-boot-bl33" class="step"><span class="num">4</span>Build U-Boot (BL33)</h2>
+<h2 id="step-4-build-u-boot-bl33" data-name="Build U-Boot (BL33)" class="step"><span class="num">4</span><span><span class="of">Step 4 of 12</span>Build U-Boot (BL33)</span></h2>
 <p>U-Boot is the last stage of our chain, but we build it first because it is the simplest.</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
 <span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
 <span class="cmd">git</span><span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span>v2026.10<span class="w"> </span>https://source.denx.de/u-boot/u-boot.git
 <span class="nb">cd</span><span class="w"> </span>u-boot
@@ -349,25 +497,25 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li><code>CROSS_COMPILE</code> is the compiler prefix from step 2.</li>
 </ul>
 <p>Check the result:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span>u-boot.bin<span class="w"> </span>u-boot-nodtb.bin<span class="w"> </span>u-boot.dtb</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span>u-boot.bin<span class="w"> </span>u-boot-nodtb.bin<span class="w"> </span>u-boot.dtb</code></pre></div>
 <p>Save the outputs in their own folder:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>u-boot.bin<span class="w"> </span>u-boot-nodtb.bin<span class="w"> </span>u-boot.dtb<span class="w"> </span><span class="nv">$WORK</span>/out/uboot/
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>u-boot.bin<span class="w"> </span>u-boot-nodtb.bin<span class="w"> </span>u-boot.dtb<span class="w"> </span><span class="nv">$WORK</span>/out/uboot/
 <span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">$WORK</span>/out/uboot/</code></pre></div>
 <p>The FIP uses two of these files: u-boot-nodtb.bin (U-Boot without a device tree) and u-boot.dtb (its device tree). u-boot.bin is both joined together. We keep it for reference.</p>
-<h2 id="step-5-get-scp-firmware" class="step"><span class="num">5</span>Get SCP-firmware</h2>
+<h2 id="step-5-get-scp-firmware" data-name="Get SCP-firmware" class="step"><span class="num">5</span><span><span class="of">Step 5 of 12</span>Get SCP-firmware</span></h2>
 <p>OP-TEE needs SCP-firmware as its SCMI server (see the big picture). Use ST’s fork. The upstream SCP-firmware repositories do not contain the stm32mp2 port, so they do not work here.</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
 <span class="cmd">git</span><span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span>v2.16.0-stm32mp<span class="w"> </span>--recurse-submodules<span class="w"> </span>--shallow-submodules<span class="w"> </span>https://github.com/STMicroelectronics/SCP-firmware.git
 <span class="cmd">ls</span><span class="w"> </span>SCP-firmware/product/optee/</code></pre></div>
 <p>You must see a folder called stm32mp2 in the list (next to common, fvp and stm32mp1). If it is missing, you cloned the wrong repository or branch.</p>
 <p>There is nothing to build here. OP-TEE compiles the SCP-firmware code itself in the next step.</p>
-<h2 id="step-6-build-op-tee-bl32" class="step"><span class="num">6</span>Build OP-TEE (BL32)</h2>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
+<h2 id="step-6-build-op-tee-bl32" data-name="Build OP-TEE (BL32)" class="step"><span class="num">6</span><span><span class="of">Step 6 of 12</span>Build OP-TEE (BL32)</span></h2>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
 <span class="cmd">git</span><span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span><span class="m">4</span>.11.0<span class="w"> </span>https://github.com/OP-TEE/optee_os
 <span class="nb">cd</span><span class="w"> </span>optee_os
 <span class="cmd">ls</span><span class="w"> </span>core/arch/arm/dts<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>stm32mp257f-dk</code></pre></div>
 <p>You should see stm32mp257f-dk.dts. This is the board device tree that gets built into OP-TEE. Now build:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">make</span><span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span><span class="nv">CROSS_COMPILE64</span><span class="o">=</span>aarch64-buildroot-linux-gnu-<span class="w"> </span><span class="nv">CROSS_COMPILE32</span><span class="o">=</span>arm-none-eabi-<span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>arm<span class="w"> </span><span class="nv">PLATFORM</span><span class="o">=</span>stm32mp2<span class="w"> </span><span class="nv">CFG_SCP_FIRMWARE</span><span class="o">=</span><span class="nv">$WORK</span>/src/SCP-firmware<span class="w"> </span><span class="nv">CFG_EMBED_DTB_SOURCE_FILE</span><span class="o">=</span>stm32mp257f-dk.dts</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">make</span><span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span><span class="nv">CROSS_COMPILE64</span><span class="o">=</span>aarch64-buildroot-linux-gnu-<span class="w"> </span><span class="nv">CROSS_COMPILE32</span><span class="o">=</span>arm-none-eabi-<span class="w"> </span><span class="nv">ARCH</span><span class="o">=</span>arm<span class="w"> </span><span class="nv">PLATFORM</span><span class="o">=</span>stm32mp2<span class="w"> </span><span class="nv">CFG_SCP_FIRMWARE</span><span class="o">=</span><span class="nv">$WORK</span>/src/SCP-firmware<span class="w"> </span><span class="nv">CFG_EMBED_DTB_SOURCE_FILE</span><span class="o">=</span>stm32mp257f-dk.dts</code></pre></div>
 <p>What each part does:</p>
 <ul>
 <li><code>PLATFORM=stm32mp2</code> selects the STM32MP2 port.</li>
@@ -379,16 +527,16 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 </ul>
 <p>Do not add <code>CFG_SCMI_SCPFW=n</code> to make the SCP-firmware error go away. It builds, but the SCMI server is then missing and the board resets in a loop.</p>
 <p>Check the result:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>out/arm-plat-stm32mp2/core/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>tee
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>out/arm-plat-stm32mp2/core/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>tee
 <span class="cmd">grep</span><span class="w"> </span><span class="nv">CFG_SCMI_SCPFW</span><span class="o">=</span><span class="w"> </span>out/arm-plat-stm32mp2/conf.mk</code></pre></div>
 <p>You should see tee-header_v2.bin and tee-pager_v2.bin, and the setting CFG_SCMI_SCPFW=y.</p>
 <p>Save the outputs:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>out/arm-plat-stm32mp2/core/tee-header_v2.bin<span class="w"> </span>out/arm-plat-stm32mp2/core/tee-pager_v2.bin<span class="w"> </span><span class="nv">$WORK</span>/out/optee/
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>out/arm-plat-stm32mp2/core/tee-header_v2.bin<span class="w"> </span>out/arm-plat-stm32mp2/core/tee-pager_v2.bin<span class="w"> </span><span class="nv">$WORK</span>/out/optee/
 <span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">$WORK</span>/out/optee/</code></pre></div>
 <p>tee-header_v2.bin is tiny (28 bytes) because it is only a header that describes the image. tee-pager_v2.bin is the real code (about 640 KB). The FIP needs both.</p>
-<h2 id="step-7-prepare-tf-a-bl2-and-bl31" class="step"><span class="num">7</span>Prepare TF-A (BL2 and BL31)</h2>
+<h2 id="step-7-prepare-tf-a-bl2-and-bl31" data-name="Prepare TF-A (BL2 and BL31)" class="step"><span class="num">7</span><span><span class="of">Step 7 of 12</span>Prepare TF-A (BL2 and BL31)</span></h2>
 <p>TF-A needs three extra things before it can build: its source, two helper libraries (git submodules), and the DDR PHY firmware.</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src
 <span class="cmd">git</span><span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span>v2.16.0<span class="w"> </span>https://github.com/ARM-software/arm-trusted-firmware.git
 <span class="nb">cd</span><span class="w"> </span>arm-trusted-firmware
 <span class="cmd">git</span><span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>contrib/dtc
@@ -400,12 +548,12 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li><code>contrib/zlib</code> is zlib, used to decompress some images.</li>
 </ul>
 <p>The third clone downloads the DDR PHY training firmware from ST. Check it:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>contrib/dtc/libfdt/Makefile.libfdt<span class="w"> </span>contrib/zlib/adler32.c
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>contrib/dtc/libfdt/Makefile.libfdt<span class="w"> </span>contrib/zlib/adler32.c
 <span class="cmd">ls</span><span class="w"> </span>drivers/st/ddr/phy/firmware/bin/stm32mp2</code></pre></div>
 <p>The first command must print two paths. The second must list ddr3_pmu_train.bin, ddr4_pmu_train.bin and lpddr4_pmu_train.bin. The DK has LPDDR4 RAM, so the lpddr4 file is the one we use.</p>
 <p>You can ignore the other submodules (mbed-tls, mcuboot and so on). They are only needed for signed boot or other boot modes.</p>
-<h2 id="step-8-build-bl2-and-bl31-with-tf-a" class="step"><span class="num">8</span>Build BL2 and BL31 with TF-A</h2>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
+<h2 id="step-8-build-bl2-and-bl31-with-tf-a" data-name="Build BL2 and BL31 with TF-A" class="step"><span class="num">8</span><span><span class="of">Step 8 of 12</span>Build BL2 and BL31 with TF-A</span></h2>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">source</span><span class="w"> </span>~/stm32mp2-boot/env.sh
 <span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/src/arm-trusted-firmware
 <span class="cmd">make</span><span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-buildroot-linux-gnu-<span class="w"> </span><span class="nv">PLAT</span><span class="o">=</span>stm32mp2<span class="w"> </span><span class="nv">STM32MP_LPDDR4_TYPE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">SPD</span><span class="o">=</span>opteed<span class="w"> </span><span class="nv">DTB_FILE_NAME</span><span class="o">=</span>stm32mp257f-dk.dtb<span class="w"> </span><span class="nv">STM32MP_SDMMC</span><span class="o">=</span><span class="m">1</span></code></pre></div>
 <p>What each flag does:</p>
@@ -417,16 +565,16 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li><code>STM32MP_SDMMC=1</code> means BL2 reads the FIP from the SD card.</li>
 </ul>
 <p>BL2 and BL31 come from this one build. Check the result:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>build/stm32mp2/release/</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">ls</span><span class="w"> </span>build/stm32mp2/release/</code></pre></div>
 <p>You should see:</p>
 <ul>
 <li><code>tf-a-stm32mp257f-dk.stm32</code>: BL2 with the STM32 header. The build prints Image Type: ST Microelectronics STM32 V2.2 for it. This file is what the ROM code loads.</li>
 <li><code>bl31.bin</code>: the secure monitor.</li>
 <li>the <code>fdts</code> folder: device trees that go into the FIP.</li>
 </ul>
-<h2 id="step-9-build-the-fip" class="step"><span class="num">9</span>Build the FIP</h2>
+<h2 id="step-9-build-the-fip" data-name="Build the FIP" class="step"><span class="num">9</span><span><span class="of">Step 9 of 12</span>Build the FIP</span></h2>
 <p>Now we pack U-Boot, OP-TEE, BL31 and the DDR firmware into fip.bin. Run this in the same TF-A folder:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">make</span><span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-buildroot-linux-gnu-<span class="w"> </span><span class="nv">PLAT</span><span class="o">=</span>stm32mp2<span class="w"> </span><span class="nv">STM32MP_LPDDR4_TYPE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">SPD</span><span class="o">=</span>opteed<span class="w"> </span><span class="nv">DTB_FILE_NAME</span><span class="o">=</span>stm32mp257f-dk.dtb<span class="w"> </span><span class="nv">STM32MP_SDMMC</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">BL33</span><span class="o">=</span><span class="nv">$WORK</span>/out/uboot/u-boot-nodtb.bin<span class="w"> </span><span class="nv">BL33_CFG</span><span class="o">=</span><span class="nv">$WORK</span>/out/uboot/u-boot.dtb<span class="w"> </span><span class="nv">BL32</span><span class="o">=</span><span class="nv">$WORK</span>/out/optee/tee-header_v2.bin<span class="w"> </span><span class="nv">BL32_EXTRA1</span><span class="o">=</span><span class="nv">$WORK</span>/out/optee/tee-pager_v2.bin<span class="w"> </span>fip
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">make</span><span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span><span class="nv">CROSS_COMPILE</span><span class="o">=</span>aarch64-buildroot-linux-gnu-<span class="w"> </span><span class="nv">PLAT</span><span class="o">=</span>stm32mp2<span class="w"> </span><span class="nv">STM32MP_LPDDR4_TYPE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">SPD</span><span class="o">=</span>opteed<span class="w"> </span><span class="nv">DTB_FILE_NAME</span><span class="o">=</span>stm32mp257f-dk.dtb<span class="w"> </span><span class="nv">STM32MP_SDMMC</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">BL33</span><span class="o">=</span><span class="nv">$WORK</span>/out/uboot/u-boot-nodtb.bin<span class="w"> </span><span class="nv">BL33_CFG</span><span class="o">=</span><span class="nv">$WORK</span>/out/uboot/u-boot.dtb<span class="w"> </span><span class="nv">BL32</span><span class="o">=</span><span class="nv">$WORK</span>/out/optee/tee-header_v2.bin<span class="w"> </span><span class="nv">BL32_EXTRA1</span><span class="o">=</span><span class="nv">$WORK</span>/out/optee/tee-pager_v2.bin<span class="w"> </span>fip
 <span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span>build/stm32mp2/release/fip.bin</code></pre></div>
 <p>The new flags:</p>
 <ul>
@@ -436,16 +584,16 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 </ul>
 <p>The file must be smaller than 4 MiB (4194304 bytes), because the FIP partitions on our card are 4M. We do not use the Trusted Boot Board section of the TF-A docs. That is only for signed (authenticated) boot.</p>
 <p>Save the two final files:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>build/stm32mp2/release/tf-a-stm32mp257f-dk.stm32<span class="w"> </span>build/stm32mp2/release/fip.bin<span class="w"> </span><span class="nv">$WORK</span>/out/tfa/
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">cp</span><span class="w"> </span>build/stm32mp2/release/tf-a-stm32mp257f-dk.stm32<span class="w"> </span>build/stm32mp2/release/fip.bin<span class="w"> </span><span class="nv">$WORK</span>/out/tfa/
 <span class="cmd">ls</span><span class="w"> </span>-l<span class="w"> </span><span class="nv">$WORK</span>/out/tfa/</code></pre></div>
 <p>All the building is done. You now have two files in out/tfa/, and they are the only ones that go to the SD card.</p>
-<h2 id="step-10-look-at-the-sd-card-and-back-it-up" class="step"><span class="num">10</span>Look at the SD card and back it up</h2>
+<h2 id="step-10-look-at-the-sd-card-and-back-it-up" data-name="Look at the SD card and back it up" class="step"><span class="num">10</span><span><span class="of">Step 10 of 12</span>Look at the SD card and back it up</span></h2>
 <p>This is the dangerous part, because a wrong device name can wipe the wrong disk. Go slowly.</p>
 <p>Plug the SD card in, then run:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">lsblk</span><span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,TYPE,PARTLABEL,MOUNTPOINTS</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">lsblk</span><span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,TYPE,PARTLABEL,MOUNTPOINTS</code></pre></div>
 <p>Find the disk by its size. For us it was <code>/dev/sda</code>, 14.8G. Your name may differ, and your system disks (for example nvme0n1) must never be touched. For a second check, run <code>sudo dmesg | tail</code> right after plugging the card in. It prints the name of the new disk.</p>
 <p>We did not repartition the card. A card flashed with ST’s Starter Package already has this layout, and we only replace the contents of four partitions:</p>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Partition</th>
@@ -507,12 +655,12 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 </table></div>
 <p>Why do some partitions come in pairs? ST’s layout supports safe firmware updates with an A bank and a B bank, and the metadata partitions say which bank is active.</p>
 <p>Make a backup of the original ST boot partitions. This lets you go back to a working board at any time:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/out/sd-backup
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/out/sd-backup
 <span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span>fsbla1<span class="w"> </span>fsbla2<span class="w"> </span>fip-a<span class="w"> </span>fip-b<span class="w"> </span>metadata1<span class="w"> </span>metadata2<span class="w"> </span>u-boot-env<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/disk/by-partlabel/<span class="nv">$p</span><span class="w"> </span><span class="nv">of</span><span class="o">=</span><span class="nv">$p</span>.bin<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>64K<span class="w"> </span><span class="nv">status</span><span class="o">=</span>none<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 <span class="cmd">ls</span><span class="w"> </span>-l</code></pre></div>
 <p>You should see seven .bin files. The paths in /dev/disk/by-partlabel/ use the label names, which is safer than typing sda1. Keep only this one SD card plugged in while you do this, so no other disk can share the same labels.</p>
-<h2 id="step-11-flash-the-card" class="step"><span class="num">11</span>Flash the card</h2>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/out/tfa
+<h2 id="step-11-flash-the-card" data-name="Flash the card" class="step"><span class="num">11</span><span><span class="of">Step 11 of 12</span>Flash the card</span></h2>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span><span class="nv">$WORK</span>/out/tfa
 <span class="cmd">sudo</span> <span class="cmd">dd</span><span class="w"> </span><span class="k">if</span><span class="o">=</span>tf-a-stm32mp257f-dk.stm32<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/disk/by-partlabel/fsbla1<span class="w"> </span><span class="nv">conv</span><span class="o">=</span>fsync
 <span class="cmd">sudo</span> <span class="cmd">dd</span><span class="w"> </span><span class="k">if</span><span class="o">=</span>tf-a-stm32mp257f-dk.stm32<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/disk/by-partlabel/fsbla2<span class="w"> </span><span class="nv">conv</span><span class="o">=</span>fsync
 <span class="cmd">sudo</span> <span class="cmd">dd</span><span class="w"> </span><span class="k">if</span><span class="o">=</span>fip.bin<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/disk/by-partlabel/fip-a<span class="w"> </span><span class="nv">conv</span><span class="o">=</span>fsync
@@ -527,20 +675,20 @@ blockquote{margin:20px 0;padding:14px 18px;border-left:4px solid var(--amber);ba
 <li>We do not touch metadata1, metadata2, u-boot-env, bootfs, vendorfs, rootfs and userfs.</li>
 </ul>
 <p>When <code>sync</code> returns, remove the card safely.</p>
-<h2 id="step-12-boot-and-watch-the-serial-console" class="step"><span class="num">12</span>Boot and watch the serial console</h2>
+<h2 id="step-12-boot-and-watch-the-serial-console" data-name="Boot and watch the serial console" class="step"><span class="num">12</span><span><span class="of">Step 12 of 12</span>Boot and watch the serial console</span></h2>
 <ol>
 <li>Put the card into the board.</li>
 <li>Set the boot switches of the DK to SD card boot (see the board user manual for the switch positions).</li>
 <li>Connect the ST-LINK USB port to your PC.</li>
 <li>Open the console on your PC:</li>
 </ol>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">sudo</span> <span class="cmd">picocom</span><span class="w"> </span>-b<span class="w"> </span><span class="m">115200</span><span class="w"> </span>/dev/ttyACM0</code></pre></div>
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="cmd">sudo</span> <span class="cmd">picocom</span><span class="w"> </span>-b<span class="w"> </span><span class="m">115200</span><span class="w"> </span>/dev/ttyACM0</code></pre></div>
 <ol start="5">
 <li>Power on the board.</li>
 </ol>
 <p>The port name /dev/ttyACM0 can differ. Run <code>sudo dmesg | tail</code> after plugging in the cable to see the real name. To leave picocom press Ctrl+A, then Ctrl+X.</p>
 <p>A good boot looks like this (shortened):</p>
-<div class="win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>NOTICE:  BL2: v2.16.0(release):v2.16.0
+<div class="rv win out"><div class="bar"><i></i><i></i><i></i><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>NOTICE:  BL2: v2.16.0(release):v2.16.0
 NOTICE:  BL2: Booting BL31
 NOTICE:  BL31: v2.16.0(release):v2.16.0
 I/TC: OP-TEE version: 4.11.0 ...
@@ -554,9 +702,9 @@ DRAM:  4 GiB
 ...
 STM32MP&gt;</code></pre></div>
 <p>If you see the STM32MP&gt; prompt, you did it. Our U-Boot is running on the board.</p>
-<h2 id="reading-the-boot-log">Reading the boot log</h2>
+<h2 id="reading-the-boot-log" data-name="Reading the boot log">Reading the boot log</h2>
 <p>Each line family tells you which stage is talking.</p>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Log line</th>
@@ -617,9 +765,9 @@ STM32MP&gt;</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<h2 id="troubleshooting">Troubleshooting</h2>
+<h2 id="troubleshooting" data-name="Troubleshooting">Troubleshooting</h2>
 <p>These are the real problems we hit, in the order they appeared.</p>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Problem</th>
@@ -661,7 +809,7 @@ STM32MP&gt;</code></pre></div>
 </tbody>
 </table></div>
 <p>A habit that helps: when make says a file is missing, ask where that file should come from (a submodule, another repository, another branch) before you change any flag.</p>
-<h2 id="warnings-that-remain-the-board-still-boots">Warnings that remain (the board still boots)</h2>
+<h2 id="warnings-that-remain-the-board-still-boots" data-name="Warnings that remain (the board still boots)">Warnings that remain (the board still boots)</h2>
 <p>These appear in our working log. None of them stops U-Boot. We have not fixed them yet.</p>
 <ul>
 <li><code>PTA_BSEC invoke failed</code> and <code>sys_open_ta_bin(94cf71ad...)</code>: U-Boot asks OP-TEE for the BSEC service (it reads the chip fuses), and OP-TEE could not provide it. This is also why the CPU line shows <code>STM32MP25??XX Rev.?</code>. We think a BSEC option is not enabled in our OP-TEE build. The exact option name is not confirmed yet.</li>
@@ -669,12 +817,12 @@ STM32MP&gt;</code></pre></div>
 <li><code>This OP-TEE configuration might be insecure</code>: normal for a development build.</li>
 <li><code>Unknown command 'tftp'</code>, <code>FDT_ERR_BADMAGIC</code> and <code>Bad Linux ARM64 Image magic</code>: the saved U-Boot environment (partition u-boot-env) came from the ST image. It tries to boot a kernel over the network, which our U-Boot does not support. The boot chain is fine. We simply have no kernel and no boot script yet.</li>
 </ul>
-<h2 id="restore-the-original-st-image">Restore the original ST image</h2>
+<h2 id="restore-the-original-st-image" data-name="Restore the original ST image">Restore the original ST image</h2>
 <p>The backup from step 10 brings back the working ST firmware at any time:</p>
-<div class="win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span>~/stm32mp2-boot/out/sd-backup
+<div class="rv win term"><div class="bar"><i></i><i></i><i></i><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code><span class="nb">cd</span><span class="w"> </span>~/stm32mp2-boot/out/sd-backup
 <span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span>fsbla1<span class="w"> </span>fsbla2<span class="w"> </span>fip-a<span class="w"> </span>fip-b<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span><span class="nv">$p</span>.bin<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/disk/by-partlabel/<span class="nv">$p</span><span class="w"> </span><span class="nv">conv</span><span class="o">=</span>fsync<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 <span class="cmd">sync</span></code></pre></div>
-<h2 id="what-we-learned">What we learned</h2>
+<h2 id="what-we-learned" data-name="What we learned">What we learned</h2>
 <ul>
 <li>The ROM code loads only BL2. BL2 loads everything else from the FIP.</li>
 <li>BL2 and BL31 come from one TF-A build. OP-TEE and U-Boot are separate projects.</li>
@@ -683,9 +831,9 @@ STM32MP&gt;</code></pre></div>
 <li>A boot problem is easy to place if you read the log by stage.</li>
 </ul>
 <p>Next in the series: boot Linux from this U-Boot.</p>
-<h2 id="symbols-declaration">Symbols declaration</h2>
+<h2 id="symbols-declaration" data-name="Symbols declaration">Symbols declaration</h2>
 <h3 id="boot-terms">Boot terms</h3>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -852,7 +1000,7 @@ STM32MP&gt;</code></pre></div>
 </tbody>
 </table></div>
 <h3 id="build-and-tool-terms">Build and tool terms</h3>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -904,7 +1052,7 @@ STM32MP&gt;</code></pre></div>
 </tbody>
 </table></div>
 <h3 id="commands-and-flags">Commands and flags</h3>
-<div class="tbl"><table>
+<div class="rv tbl"><table>
 <thead>
 <tr>
 <th>Symbol</th>
@@ -1050,35 +1198,77 @@ STM32MP&gt;</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<div class="end"><b>Thanks for reading</b><p>I'm an embedded Linux engineer in Lithuania, working with Yocto, BSPs, kernels and bootloaders on STM32MP2 and i.MX93. Questions, corrections or ideas for the next part are welcome.</p>
-<div class="row"><a class="pri" href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener">Connect on LinkedIn</a><a href="mailto:abdelrahman0abdellatif@gmail.com">Email me</a><a href="/blog/">More posts</a></div></div>
+<div class="filed"><span class="l">Filed under</span><span class="tag" style="--c:#ff3b4e">TF-A</span><span class="tag" style="--c:#ff3b4e">OP-TEE</span><span class="tag" style="--c:#ff3b4e">U-Boot</span><span class="tag" style="--c:#ff3b4e">STM32MP2</span><span class="tag" style="--c:#2fd3a6">Boot chain</span></div>
+<div class="end rv"><span class="av">AA</span><div><b>Thanks for reading</b><p>I'm an embedded Linux engineer in Lithuania, working with Yocto, BSPs, kernels and bootloaders on STM32MP2 and i.MX93. Questions, corrections or ideas for the next part are welcome.</p></div>
+<div class="row"><a class="pri" href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>Connect on LinkedIn</a><a href="mailto:abdelrahman0abdellatif@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Email me</a><a href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>More posts</a></div></div>
 </article>
-<aside class="toc"><b>On this page</b><a href="#what-you-will-build">What you will build</a><a href="#what-you-need">What you need</a><a href="#the-big-picture">The big picture</a><a href="#our-folder-plan">Our folder plan</a><a href="#step-1-install-the-host-packages">Step 1: Install the host packages</a><a href="#step-2-install-the-cross-compiler-and-set-the-path">Step 2: Install the cross compiler and set the PATH</a><a href="#step-3-check-your-setup">Step 3: Check your setup</a><a href="#step-4-build-u-boot-bl33">Step 4: Build U-Boot (BL33)</a><a href="#step-5-get-scp-firmware">Step 5: Get SCP-firmware</a><a href="#step-6-build-op-tee-bl32">Step 6: Build OP-TEE (BL32)</a><a href="#step-7-prepare-tf-a-bl2-and-bl31">Step 7: Prepare TF-A (BL2 and BL31)</a><a href="#step-8-build-bl2-and-bl31-with-tf-a">Step 8: Build BL2 and BL31 with TF-A</a><a href="#step-9-build-the-fip">Step 9: Build the FIP</a><a href="#step-10-look-at-the-sd-card-and-back-it-up">Step 10: Look at the SD card and back it up</a><a href="#step-11-flash-the-card">Step 11: Flash the card</a><a href="#step-12-boot-and-watch-the-serial-console">Step 12: Boot and watch the serial console</a><a href="#reading-the-boot-log">Reading the boot log</a><a href="#troubleshooting">Troubleshooting</a><a href="#warnings-that-remain-the-board-still-boots">Warnings that remain (the board still boots)</a><a href="#restore-the-original-st-image">Restore the original ST image</a><a href="#what-we-learned">What we learned</a><a href="#symbols-declaration">Symbols declaration</a></aside>
+<aside class="rail">
+  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b4e"/><stop offset=".5" stop-color="#b98bff"/><stop offset="1" stop-color="#3aa0ff"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div class="pct">0%</div><div class="now">Now reading<b>Introduction</b></div></div>
+  <div class="share"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabdelrahman-abdellatif.github.io%2Fblog%2Fstm32mp257-boot-from-scratch%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><button class="copylink" type="button" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+</aside>
 </div>
-<button class="totop" type="button" aria-label="Back to top">↑</button>
+<button class="pill" type="button" aria-label="Open contents"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="pt">Introduction</span><span class="pp">0%</span></button>
+<div class="sheet" role="dialog" aria-label="Contents"><div class="dim"></div><div class="box"><div class="grab"></div><div class="hd2"><b>Contents</b><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><nav class="toc"><a href="#what-you-will-build"><span class="k d">·</span><span>What you will build</span></a><a href="#what-you-need"><span class="k d">·</span><span>What you need</span></a><a href="#the-big-picture"><span class="k d">·</span><span>The big picture</span></a><a href="#our-folder-plan"><span class="k d">·</span><span>Our folder plan</span></a><a href="#step-1-install-the-host-packages"><span class="k">1</span><span>Install the host packages</span></a><a href="#step-2-install-the-cross-compiler-and-set-the-path"><span class="k">2</span><span>Install the cross compiler and set the PATH</span></a><a href="#step-3-check-your-setup"><span class="k">3</span><span>Check your setup</span></a><a href="#step-4-build-u-boot-bl33"><span class="k">4</span><span>Build U-Boot (BL33)</span></a><a href="#step-5-get-scp-firmware"><span class="k">5</span><span>Get SCP-firmware</span></a><a href="#step-6-build-op-tee-bl32"><span class="k">6</span><span>Build OP-TEE (BL32)</span></a><a href="#step-7-prepare-tf-a-bl2-and-bl31"><span class="k">7</span><span>Prepare TF-A (BL2 and BL31)</span></a><a href="#step-8-build-bl2-and-bl31-with-tf-a"><span class="k">8</span><span>Build BL2 and BL31 with TF-A</span></a><a href="#step-9-build-the-fip"><span class="k">9</span><span>Build the FIP</span></a><a href="#step-10-look-at-the-sd-card-and-back-it-up"><span class="k">10</span><span>Look at the SD card and back it up</span></a><a href="#step-11-flash-the-card"><span class="k">11</span><span>Flash the card</span></a><a href="#step-12-boot-and-watch-the-serial-console"><span class="k">12</span><span>Boot and watch the serial console</span></a><a href="#reading-the-boot-log"><span class="k d">·</span><span>Reading the boot log</span></a><a href="#troubleshooting"><span class="k d">·</span><span>Troubleshooting</span></a><a href="#warnings-that-remain-the-board-still-boots"><span class="k d">·</span><span>Warnings that remain (the board still boots)</span></a><a href="#restore-the-original-st-image"><span class="k d">·</span><span>Restore the original ST image</span></a><a href="#what-we-learned"><span class="k d">·</span><span>What we learned</span></a><a href="#symbols-declaration"><span class="k d">·</span><span>Symbols declaration</span></a></nav></div></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Booting the STM32MP257F-DK From Scratch, ROM Code to U-Boot", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Abdelrahman Abdellatif", "url": "https://abdelrahman-abdellatif.github.io"}, "description": "Build every boot stage of the STM32MP257F-DK yourself (TF-A, OP-TEE and U-Boot), flash them to an SD card and reach the U-Boot prompt. Every command, in order, with the real problems I hit.", "url": "https://abdelrahman-abdellatif.github.io/blog/stm32mp257-boot-from-scratch/"}</script>
-<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/blog/">All posts</a> · <a href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<footer class="ft"><div class="wrap">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a class="ft-name" href="/"><img src="/favicon.svg" alt="">Abdelrahman Abdellatif</a>
+      <p>Embedded Linux engineer in Lithuania. Bootloaders, kernels and Yocto on one side, robotics and ROS&nbsp;2 on the other.</p>
+      <div class="soc">
+        <a class="in" href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        <a class="gh" href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a class="ml" href="mailto:abdelrahman0abdellatif@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <nav class="ft-col" aria-label="Blog"><b>Blog</b><a href="/blog/" style="--c:var(--violet)">All posts</a><a href="/blog/" style="--c:var(--red)">Embedded Linux Series</a></nav>
+    <nav class="ft-col" aria-label="Site"><b>Site</b><a href="/#embedded" style="--c:var(--red)">Embedded world</a><a href="/#robotics" style="--c:var(--blue)">Robotics world</a><a href="/#choose" style="--c:var(--mint)">About me</a><a href="/#contact" style="--c:var(--amber)">Contact</a></nav>
+    <div class="ft-new"><b>Latest post</b><a href="/blog/stm32mp257-boot-from-scratch/"><small>13 December 2026</small><span>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></span></a></div>
+  </div>
+  <div class="ft-bot"><span>&copy; 2026 Abdelrahman Abdellatif · Hand-made, hosted on GitHub Pages</span><button type="button" class="ft-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button></div>
+</div></footer>
 <script>
 {
+document.querySelector(".ft-top").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
+</script>
+<script>
+{
+const flash=(b,txt,back,cls)=>{b.classList.add(cls||"ok");const o=b.innerHTML;b.textContent=txt;setTimeout(()=>{b.innerHTML=o;b.classList.remove(cls||"ok")},1600);};
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
   const t=b.closest(".win").querySelector("code").innerText;
-  try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch(e){b.textContent="Select it";}
-  setTimeout(()=>b.textContent="Copy",1600);
+  try{await navigator.clipboard.writeText(t);flash(b,"Copied ✓");}catch(e){flash(b,"Select it");}
 }));
-const cl=document.getElementById("copyLink");
-if(cl)cl.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]);cl.textContent="Link copied";}catch(e){cl.textContent="Copy from the address bar";}setTimeout(()=>cl.textContent="Copy link",1800);});
-const bar=document.querySelector(".progress"),up=document.querySelector(".totop"),art=document.querySelector("article");
+document.querySelectorAll(".copylink").forEach(b=>b.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(location.href.split("#")[0]);flash(b,"✓");}catch(e){flash(b,"!");}
+}));
+const bar=document.querySelector(".progress"),art=document.querySelector("article"),pill=document.querySelector(".pill");
+const fg=document.querySelector(".ring .fg"),pct=document.querySelector(".ring .pct"),now=document.querySelector(".ring .now");
+const sheet=document.querySelector(".sheet");
 const links=[...document.querySelectorAll(".toc a")];
-const heads=links.map(a=>document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))).filter(Boolean);
+const heads=[...new Set(links.map(a=>a.getAttribute("href")))].map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
+let last=null;
 const onScroll=()=>{
-  const r=art.getBoundingClientRect(),h=r.height-innerHeight;
-  bar.style.width=Math.min(100,Math.max(0,(-r.top)/Math.max(1,h)*100))+"%";
-  up.classList.toggle("show",scrollY>900);
-  let cur=heads[0];for(const x of heads){if(x.getBoundingClientRect().top<130)cur=x;}
-  links.forEach(a=>a.classList.toggle("on",!!cur&&a.getAttribute("href")==="#"+cur.id));
+  const r=art.getBoundingClientRect(),h=r.height-innerHeight,p=Math.min(1,Math.max(0,(-r.top)/Math.max(1,h)));
+  bar.style.width=p*100+"%";
+  let cur=null;for(const x of heads){if(x.getBoundingClientRect().top<Math.min(260,innerHeight*.4))cur=x;}
+  const ci=cur?heads.indexOf(cur):-1;
+  links.forEach(a=>{const i=heads.findIndex(x=>"#"+x.id===a.getAttribute("href"));a.classList.toggle("on",i===ci);a.classList.toggle("done",i>-1&&i<ci);});
+  const name=cur?cur.dataset.name:"Introduction";
+  if(fg){fg.style.strokeDashoffset=314.16*(1-p);pct.textContent=Math.round(p*100)+"%";}
+  if(name!==last){last=name;if(now)now.innerHTML="Now reading<b></b>",now.querySelector("b").textContent=name;
+    if(pill)pill.querySelector(".pt").textContent=name;}
+  if(pill){pill.querySelector(".pp").textContent=Math.round(p*100)+"%";pill.classList.toggle("show",r.top<0&&r.bottom>innerHeight*.6);}
 };
-addEventListener("scroll",onScroll,{passive:true});onScroll();
-up.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+const close=()=>{sheet.classList.remove("open");document.body.style.overflow="";};
+if(pill)pill.addEventListener("click",()=>{sheet.classList.add("open");document.body.style.overflow="hidden";const on=sheet.querySelector("a.on");if(on)on.scrollIntoView({block:"nearest"});});
+sheet.querySelector(".dim").addEventListener("click",close);
+sheet.querySelector(".x").addEventListener("click",close);
+sheet.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
+addEventListener("keydown",e=>{if(e.key==="Escape")close();});
 }
 </script>
 </body>

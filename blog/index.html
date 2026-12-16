@@ -15,77 +15,196 @@
 <meta property="og:url" content="https://abdelrahman-abdellatif.github.io/blog/">
 
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 /* Same night palette as the main site, with the red and blue of the two capsules carried into the blog */
-:root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--ink:#eeede8;--soft:#d0d2d8;--dim:#9a9ca6;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547}
+:root{color-scheme:dark;--bg:#07080c;--bg2:#0d0f15;--bg3:#141821;--line:#1f2430;--line2:#2a3040;--ink:#eeede8;--soft:#c9ccd4;--dim:#8f929d;--red:#ff3b4e;--blue:#3aa0ff;--violet:#b98bff;--mint:#2fd3a6;--amber:#ffb547;--grad:linear-gradient(90deg,var(--red),var(--violet),var(--blue))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px);background:#07080ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .me{font-family:"Chakra Petch",sans-serif;font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
-.nav a.l{text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px}
+svg{display:block}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:30;display:flex;gap:6px 22px;align-items:center;padding:12px max(4vw,16px);background:#07080cd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .me{white-space:nowrap;display:flex;align-items:center;gap:10px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav .me img{width:22px;height:22px}
+.nav a.l{white-space:nowrap;text-decoration:none;color:var(--dim);font-size:15px;padding:8px 2px;position:relative}
 .nav a.l:hover,.nav a.l.cur{color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.nav a.l.cur::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--grad)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
 .nb{white-space:nowrap}
-.tag{display:inline-block;font-size:13px;line-height:1.5;padding:2px 11px;border-radius:999px;margin:0 6px 6px 0;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:72px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:24px}
-footer a{color:var(--dim)}
+.tag{display:inline-block;font-size:13px;line-height:1.5;padding:2px 11px;border-radius:999px;margin:0 6px 6px 0;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.ico{display:inline-grid;place-items:center}
+.ico svg{width:18px;height:18px}
+/* animated backdrop used by both page headers */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%)}
+.sky i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.sky i:nth-child(1){width:46vw;height:46vw;max-width:640px;max-height:640px;left:-12vw;top:-22vw;background:#7a0f22}
+.sky i:nth-child(2){width:40vw;height:40vw;max-width:560px;max-height:560px;right:-10vw;bottom:-24vw;background:#0d3a7a;animation-delay:-6s}
+.sky i:nth-child(3){width:22vw;height:22vw;max-width:320px;max-height:320px;left:45%;top:10%;background:#3b1f7a;opacity:.35;animation-delay:-12s}
+@keyframes drift{to{transform:translate(6vw,4vw) scale(1.15)}}
+/* footer */
+.ft{position:relative;margin-top:96px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.ft::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--grad);opacity:.8}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;padding-block:56px 40px}
+.ft-name{font:700 22px "Chakra Petch",sans-serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.ft-name img{width:26px;height:26px}
+.ft-brand p{color:var(--dim);font-size:15px;line-height:1.6;margin:12px 0 18px;max-width:34ch}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--soft);background:var(--bg3);border:1px solid var(--line2);transition:transform .2s,color .2s,border-color .2s,background .2s}
+.soc a svg{width:19px;height:19px}
+.soc a:hover{transform:translateY(-3px);color:#fff}
+.soc a.in:hover{background:#0a66c2;border-color:#0a66c2}
+.soc a.gh:hover{background:#24292f;border-color:#6e7681}
+.soc a.ml:hover{background:var(--red);border-color:var(--red)}
+.ft-col b,.ft-new b{display:block;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.ft-col a{display:flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:15px;padding:5px 0;transition:color .2s,transform .2s}
+.ft-col a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--line2));transition:background .2s}
+.ft-col a:hover{color:#fff;transform:translateX(3px)}
+.ft-col a:hover::before{background:var(--grad)}
+.ft-new a{display:block;text-decoration:none;color:inherit;padding:16px;border-radius:14px;border:1px solid var(--line2);background:var(--bg3);transition:border-color .2s,transform .2s}
+.ft-new a:hover{border-color:var(--violet);transform:translateY(-2px)}
+.ft-new small{display:block;color:var(--red);font-size:12.5px;font-weight:600;margin-bottom:6px}
+.ft-new span{display:block;font:600 16px/1.3 "Chakra Petch",sans-serif;color:var(--ink)}
+.ft-bot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding-block:20px 28px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.ft-bot button{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line2);color:var(--soft);border-radius:999px;padding:6px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.ft-bot button:hover{color:#fff;border-color:var(--blue)}
+.ft-bot button svg{width:15px;height:15px}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr;gap:32px}.ft-brand,.ft-new{grid-column:1/-1}}
+@media(max-width:420px){.nav{gap:14px}.nav a.l{font-size:14px}.nav .me img{display:none}}
+@media(max-width:480px){.ft-grid{grid-template-columns:1fr 1fr;padding-block:40px 28px}}
+/* gentle reveal on scroll (only when JS runs, so the page never hides text without it) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-.top{padding:clamp(36px,6vw,80px) 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(50% 140% at 0% 0%,#3a0812 0%,transparent 65%),radial-gradient(45% 120% at 100% 100%,#082447 0%,transparent 65%)}
-.top h1{font-size:clamp(38px,6vw,60px);margin:0 0 12px}
-.top h1 span{background:linear-gradient(90deg,var(--red),var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.top p{font-size:19px;color:var(--soft);max-width:60ch;margin:0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
-.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font:500 14.5px Inter,sans-serif;cursor:pointer}
-.filters button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--red),var(--violet))}
-.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;margin-top:18px}
-.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-.post[hidden]{display:none}
-.post:hover{border-color:var(--violet);transform:translateY(-3px)}
-.post img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-bottom:1px solid var(--line)}
-.post .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
-.post .when{color:var(--dim);font-size:14px}
-.post .when b{color:var(--red);font-weight:600}
-.post h2{font-size:clamp(22px,2.6vw,27px);margin:0}
-.post p{color:var(--soft);margin:0}
-.post .go{color:var(--blue);font-weight:600;font-size:15px}
-.empty{color:var(--dim);padding:24px 0}
-@media(prefers-reduced-motion:reduce){.post{transition:none}.post:hover{transform:none}}
+.cover{position:relative;border-radius:22px;padding:26px 26px 22px;background:linear-gradient(160deg,#151824,#0b0d14 60%);border:1px solid var(--line2);box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff06 inset;overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 0% 0%,#ff3b4e2e,transparent 70%),radial-gradient(70% 60% at 100% 100%,#3aa0ff2e,transparent 70%)}
+.cover .big{position:absolute;right:14px;top:-6px;z-index:-1;font:700 130px/1 "Chakra Petch",sans-serif;color:transparent;-webkit-text-stroke:1px #ffffff14}
+.cover .hd{display:flex;align-items:center;gap:8px;font:500 12.5px "JetBrains Mono",monospace;color:var(--dim);margin-bottom:18px;letter-spacing:.04em}
+.cover .hd .led{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pipe li{position:relative;display:flex;align-items:center;gap:14px;padding:0 0 18px}
+.pipe li:last-child{padding-bottom:0}
+.pipe li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line2)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;width:2px;height:0;background:linear-gradient(var(--red),var(--blue));animation:flow var(--T) linear infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe .n{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:var(--dim);background:var(--bg);border:1px solid var(--line2);animation:lit var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe b{font:600 17px "Chakra Petch",sans-serif;color:var(--soft);animation:txt var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+.pipe small{margin-left:auto;font:500 11.5px "JetBrains Mono",monospace;color:#5f6370;opacity:0;animation:ok var(--T) ease infinite;animation-delay:calc(var(--i) * var(--S))}
+@keyframes lit{0%{color:var(--dim);background:var(--bg);border-color:var(--line2);box-shadow:none}4%,80%{color:#fff;background:linear-gradient(135deg,var(--red),var(--violet));border-color:transparent;box-shadow:0 0 18px #ff3b4e66}92%,100%{color:var(--dim);background:var(--bg);border-color:var(--line2);box-shadow:none}}
+@keyframes txt{0%{color:var(--soft)}4%,80%{color:#fff}92%,100%{color:var(--soft)}}
+@keyframes ok{0%,3%{opacity:0}6%,80%{opacity:1;color:var(--mint)}92%,100%{opacity:0}}
+@keyframes flow{0%{height:0;opacity:1}8%,80%{height:calc(100% - 34px);opacity:1}92%,100%{height:calc(100% - 34px);opacity:0}}
+.cover .ft2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px dashed var(--line2);font:500 12px "JetBrains Mono",monospace;color:#6c707c}
+.cover .ft2 span:last-child{color:var(--mint)}
 
+.hero{position:relative;padding:clamp(48px,7vw,104px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kick{font:500 13px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em}
+.hero .kick b{color:var(--mint);font-weight:500}
+.hero h1{font-size:clamp(44px,7vw,88px);margin:10px 0 16px}
+.hero h1 span{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s ease-in-out infinite alternate}
+@keyframes sheen{to{background-position:100% 0}}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:58ch;margin:0}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:36px 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 8px 0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--soft);font:500 14.5px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--violet);color:#fff}
+.filters button i{font-style:normal;min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:grid;place-items:center;font-size:12px;background:var(--bg3);color:var(--dim)}
+.filters button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--red),var(--violet))}
+.filters button[aria-pressed=true] i{background:#ffffff30;color:#fff}
+.count{color:var(--dim);font-size:14.5px}
+.count b{color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px}
+.post{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg2);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.post[hidden]{display:none}
+.post.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.post:hover{border-color:#b98bff88;transform:translateY(-4px);box-shadow:0 30px 60px -30px #000,0 0 0 1px #b98bff33}
+.post .art{padding:22px;background:radial-gradient(80% 80% at 0% 0%,#3a081233,transparent),var(--bg)}
+.post .art .cover{box-shadow:none}
+.post .in{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.post .when{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--dim);font-size:14px}
+.post .when b{color:var(--red);font-weight:600}
+.post .when span{display:inline-flex;align-items:center;gap:6px}
+.post .when svg{width:14px;height:14px}
+.post h2{font-size:clamp(23px,2.2vw,30px);margin:0}
+.post p{color:var(--soft);margin:0}
+.post .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px}
+.post .go em{font-style:normal;display:inline-block;transition:transform .25s}
+.post:hover .go em{transform:translateX(5px)}
+.post .new{position:absolute;top:16px;right:16px;z-index:2;font:700 11.5px Inter,sans-serif;letter-spacing:.1em;padding:5px 10px;border-radius:999px;color:#07080c;background:var(--mint)}
+/* the newest post is shown wide on laptops */
+@media(min-width:1000px){
+  .post.feat{grid-column:1/-1;flex-direction:row}
+  .post.feat .art{flex:0 0 46%;display:flex;align-items:center;padding:36px;border-right:1px solid var(--line)}
+  .post.feat .art .cover{width:100%}
+  .post.feat .in{padding:44px 48px;justify-content:center;gap:16px}
+  .post.feat h2{font-size:clamp(30px,2.8vw,42px)}
+  .post.feat p{font-size:18px}
+}
+.empty{color:var(--dim);padding:24px 0}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <nav class="nav">
-  <a class="me" href="/">A. Abdellatif</a>
+  <a class="me" href="/"><img src="/favicon.svg" alt="">A. Abdellatif</a>
   <a class="l" href="/#choose">About me</a>
   <a class="l cur" href="/blog/">Blog</a>
   <a class="l" href="/#contact">Contact</a>
 </nav>
-<header class="top"><div class="wrap"><h1><span>Blog</span></h1><p>Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.</p></div></header>
+<header class="hero"><div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap"><div class="kick"><b>$</b> ls ~/blog</div><h1><span>Blog</span></h1><p>Hands-on write-ups on embedded Linux, bootloaders, Yocto and robotics, with every command and the real problems I hit.</p></div></header>
 <main class="wrap">
-<div class="filters"><button type="button" data-t="All" aria-pressed="true">All</button><button type="button" data-t="Boot chain" aria-pressed="false">Boot chain</button><button type="button" data-t="OP-TEE" aria-pressed="false">OP-TEE</button><button type="button" data-t="STM32MP2" aria-pressed="false">STM32MP2</button><button type="button" data-t="TF-A" aria-pressed="false">TF-A</button><button type="button" data-t="U-Boot" aria-pressed="false">U-Boot</button></div>
-<div class="posts"><a class="post" href="/blog/stm32mp257-boot-from-scratch/" data-tags="TF-A|OP-TEE|U-Boot|STM32MP2|Boot chain">
-  <img src="/blog/stm32mp257-boot-from-scratch/og.png" alt="" loading="lazy" width="1200" height="630">
-  <div class="in"><div class="when"><b>Embedded Linux Series · Part 1</b> · 13 December 2026 · 21 min read</div>
-  <h2>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h2><p>Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p><div><span class="tag" style="--c:#ff3b4e">TF-A</span><span class="tag" style="--c:#ff3b4e">OP-TEE</span><span class="tag" style="--c:#ff3b4e">U-Boot</span><span class="tag" style="--c:#ff3b4e">STM32MP2</span><span class="tag" style="--c:#2fd3a6">Boot chain</span></div><span class="go">Read the post →</span></div>
+<div class="bar2"><div class="filters" role="group" aria-label="Filter by topic"><button type="button" data-t="All" aria-pressed="true">All<i>1</i></button><button type="button" data-t="Boot chain" aria-pressed="false">Boot chain<i>1</i></button><button type="button" data-t="OP-TEE" aria-pressed="false">OP-TEE<i>1</i></button><button type="button" data-t="STM32MP2" aria-pressed="false">STM32MP2<i>1</i></button><button type="button" data-t="TF-A" aria-pressed="false">TF-A<i>1</i></button><button type="button" data-t="U-Boot" aria-pressed="false">U-Boot<i>1</i></button></div><div class="count" aria-live="polite">Showing <b>1</b> post</div></div>
+<div class="posts"><a class="post rv feat" href="/blog/stm32mp257-boot-from-scratch/" data-tags="TF-A|OP-TEE|U-Boot|STM32MP2|Boot chain">
+  <span class="new">NEW</span>
+  <div class="art"><div class="cover" aria-hidden="true" style="--S:.7s;--T:5.7s"><span class=big>01</span><div class="hd"><span class="led"></span>Embedded Linux Series</div><ol class="pipe"><li style="--i:0"><span class="n">01</span><b>ROM code</b><small>OK</small></li><li style="--i:1"><span class="n">02</span><b>BL2</b><small>OK</small></li><li style="--i:2"><span class="n">03</span><b>BL31</b><small>OK</small></li><li style="--i:3"><span class="n">04</span><b>BL32</b><small>OK</small></li><li style="--i:4"><span class="n">05</span><b>BL33</b><small>OK</small></li></ol><div class="ft2"><span>5 stages · boot chain</span><span>ready ▍</span></div></div></div>
+  <div class="in"><div class="when"><b>Embedded Linux Series · Part 1</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>13 December 2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>21 min read</span></div>
+  <h2>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></h2><p>Build every boot stage of the <span class="nb">STM32MP257F-DK</span> yourself <span class="nb">(TF-A,</span> <span class="nb">OP-TEE</span> and <span class="nb">U-Boot),</span> flash them to an SD card and reach the <span class="nb">U-Boot</span> prompt. Every command, in order, with the real problems I hit.</p><div><span class="tag" style="--c:#ff3b4e">TF-A</span><span class="tag" style="--c:#ff3b4e">OP-TEE</span><span class="tag" style="--c:#ff3b4e">U-Boot</span><span class="tag" style="--c:#ff3b4e">STM32MP2</span><span class="tag" style="--c:#2fd3a6">Boot chain</span></div><span class="go">Read the post <em>→</em></span></div>
 </a></div>
 <p class="empty" hidden>No posts with this tag yet.</p>
 </main>
-<footer><div class="wrap"><span>&copy; 2026 Abdelrahman Abdellatif</span><span><a href="/blog/">All posts</a> · <a href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+<footer class="ft"><div class="wrap">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a class="ft-name" href="/"><img src="/favicon.svg" alt="">Abdelrahman Abdellatif</a>
+      <p>Embedded Linux engineer in Lithuania. Bootloaders, kernels and Yocto on one side, robotics and ROS&nbsp;2 on the other.</p>
+      <div class="soc">
+        <a class="in" href="https://www.linkedin.com/in/abdelrahman-abdellatif-/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        <a class="gh" href="https://github.com/Abdelrahman-Abdellatif" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a class="ml" href="mailto:abdelrahman0abdellatif@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <nav class="ft-col" aria-label="Blog"><b>Blog</b><a href="/blog/" style="--c:var(--violet)">All posts</a><a href="/blog/" style="--c:var(--red)">Embedded Linux Series</a></nav>
+    <nav class="ft-col" aria-label="Site"><b>Site</b><a href="/#embedded" style="--c:var(--red)">Embedded world</a><a href="/#robotics" style="--c:var(--blue)">Robotics world</a><a href="/#choose" style="--c:var(--mint)">About me</a><a href="/#contact" style="--c:var(--amber)">Contact</a></nav>
+    <div class="ft-new"><b>Latest post</b><a href="/blog/stm32mp257-boot-from-scratch/"><small>13 December 2026</small><span>Booting the <span class="nb">STM32MP257F-DK</span> From Scratch, ROM Code to <span class="nb">U-Boot</span></span></a></div>
+  </div>
+  <div class="ft-bot"><span>&copy; 2026 Abdelrahman Abdellatif · Hand-made, hosted on GitHub Pages</span><button type="button" class="ft-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button></div>
+</div></footer>
 <script>
 {
-const btns=[...document.querySelectorAll(".filters button")],cards=[...document.querySelectorAll(".post")];
+document.querySelector(".ft-top").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
+</script>
+<script>
+{
+const btns=[...document.querySelectorAll(".filters button")],cards=[...document.querySelectorAll(".post")],cnt=document.querySelector(".count");
 document.querySelector(".filters").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
   const t=b.dataset.t;let n=0;
-  cards.forEach(c=>{const on=t==="All"||c.dataset.tags.split("|").includes(t);c.hidden=!on;n+=on;});
+  cards.forEach(c=>{const on=t==="All"||c.dataset.tags.split("|").includes(t);c.hidden=!on;n+=on;c.classList.remove("pop");if(on){void c.offsetWidth;c.classList.add("pop");}});
+  cnt.innerHTML=`Showing <b>${n}</b> ${n===1?"post":"posts"}`+(t==="All"?"":` about <b></b>`);
+  if(t!=="All")cnt.querySelectorAll("b")[1].textContent=t;
   document.querySelector(".empty").hidden=n>0;
 });
 }
