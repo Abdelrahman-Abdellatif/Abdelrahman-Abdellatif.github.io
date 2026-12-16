@@ -13,11 +13,11 @@ chain: A, B, C     (optional, the strip on the LinkedIn preview image)
 description: one or two sentences (used for LinkedIn previews)
 ---
 
-Run:  python3 build.py            (pages only)
-      python3 build.py --og       (pages + LinkedIn preview images, needs playwright)
+Run:  python3 build.py            (pages + sitemap.xml + robots.txt)
+      python3 build.py --og       (also the LinkedIn preview images, blog posts and /og.png for the main site; needs playwright)
 Needs: pip install markdown pygments
 """
-import datetime, html, json, pathlib, re, sys, urllib.parse
+import datetime, html, json, os, pathlib, re, sys, urllib.parse
 import markdown
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name, TextLexer
@@ -684,10 +684,52 @@ def font_css():
         out += f"@font-face{{font-family:'{fam}';font-weight:{wt};src:url(data:font/woff2;base64,{data}) format('woff2')}}\n"
     return out
 
+
+HOME_OG = """<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+{fonts}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#07080c;color:#eeede8;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(55% 90% at 0% 0%,#40091a 0%,transparent 70%),radial-gradient(50% 90% at 100% 100%,#0a2a55 0%,transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 45%,#000 10%,transparent 75%)}
+.line{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#ff3b4e,#b98bff,#3aa0ff)}
+h1{position:absolute;left:0;right:0;top:58px;text-align:center;font-family:"Chakra Petch",sans-serif;font-size:72px;line-height:1;margin:0;letter-spacing:-.01em}
+.sub{position:absolute;left:0;right:0;top:146px;text-align:center;font-size:27px;color:#c9ccd4}
+.caps{position:absolute;left:70px;right:70px;top:200px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cap{display:flex;flex-direction:column;align-items:center}
+.cap svg{width:430px;height:auto}
+.cap b{font-family:"Chakra Petch",sans-serif;font-size:36px;margin-top:-6px}
+.cap span{font-size:21px;color:#9a9ca6;margin-top:4px}
+.r b{color:#ff3b4e}.b b{color:#3aa0ff}
+.url{position:absolute;right:56px;bottom:30px;color:#9a9ca6;font-size:20px}
+</style></head><body><div class="glow"></div><div class="grid"></div><div class="line"></div>
+<h1>Abdelrahman Abdellatif</h1><div class="sub">Embedded Linux engineer · Lithuania</div>
+<div class="caps"><div class="cap r">{red}<b>Go deep</b><span>Embedded Systems &amp; Embedded Linux</span></div>
+<div class="cap b">{blue}<b>Make it move</b><span>Robotics &amp; ROS 2</span></div></div>
+<div class="url">abdelrahman-abdellatif.github.io</div>
+</body></html>"""
+
+def build_home_og(pg):
+    # the two capsule drawings are taken straight from index.html, so the picture always matches the site
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    svgs = re.findall(r'<svg viewBox="0 0 340 170".*?</svg>', page, re.S)
+    if len(svgs) < 2:
+        print("home preview skipped: capsules not found in index.html"); return
+    pg.set_content(fill(HOME_OG, fonts=font_css(), red=svgs[0], blue=svgs[1]))
+    pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+    pg.screenshot(path=str(ROOT / "og.png"))
+
+def write_sitemap(posts):
+    urls = [(f"{SITE}/", None), (f"{SITE}/blog/", posts[0]["date"] if posts else None)]
+    urls += [(f"{SITE}/blog/{p['slug']}/", p["date"]) for p in posts]
+    body = "".join(f"  <url><loc>{esc(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for u, d in urls)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
 def build_og(posts):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(**({"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}))
         pg = b.new_page(viewport={"width": 1200, "height": 630})
         for p in posts:
             series = f"{p['series']} · Part {p['part']}" if p.get("series") else "Blog"
@@ -697,6 +739,7 @@ def build_og(posts):
             pg.set_content(fill(OG_HTML, fonts=font_css(), series=esc(series), title=title, chain=chain))
             pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
             pg.screenshot(path=str(ROOT / "blog" / p["slug"] / "og.png"))
+        build_home_og(pg)
         b.close()
 
 def main():
@@ -707,6 +750,7 @@ def main():
     if want_og:
         build_og(posts)
     build_index(posts)
+    write_sitemap(posts)
     print(f"built {len(posts)} post(s)")
 
 if __name__ == "__main__":
